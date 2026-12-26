@@ -1,4 +1,4 @@
-# ALICE CodeGuard — Experiment Results
+# CodeGuard — Experiment Results
 
 Review records: **20/20**. AI statuses: {'FAIL': 9, 'PASS': 8, 'TOOL_ERROR': 3}.
 Run fully collected: **False**. Results use original self-built holdout tests for CPE/UVa problems; no official AC/WA submission was made.
@@ -7,13 +7,13 @@ Run fully collected: **False**. Results use original self-built holdout tests fo
 |---|---:|---:|---:|---:|
 | traditional | 0/10 (0.0%) | 5/10 (50.0%) | 0/20 (0.0%) | 20/20 (100.0%) |
 | any_veto | 0/10 (0.0%) | 0/10 (0.0%) | 3/20 (15.0%) | 17/20 (85.0%) |
-| alice | 0/10 (0.0%) | 0/10 (0.0%) | 3/20 (15.0%) | 17/20 (85.0%) |
-| alice_no_repro | 0/10 (0.0%) | 0/10 (0.0%) | 7/20 (35.0%) | 13/20 (65.0%) |
+| CodeGuard | 0/10 (0.0%) | 0/10 (0.0%) | 3/20 (15.0%) | 17/20 (85.0%) |
+| CodeGuard (no reproduction) | 0/10 (0.0%) | 0/10 (0.0%) | 7/20 (35.0%) | 13/20 (65.0%) |
 
-REVIEW is undecided, and is counted separately. ALICE without reproduction is an ablation, not a fourth primary comparison.
+REVIEW is undecided, and is counted separately. CodeGuard without reproduction is an ablation, not a fourth primary comparison.
 API usage available for 19 records: {'completion_tokens': 38882, 'prompt_tokens': 26693, 'total_tokens': 65575}. Calls in current records: 20. Actual charges not measured.
 
-| Problem | Sample | Variant | Holdout | Unit | AI | Counterexample | CI | Veto | ALICE |
+| Problem | Sample | Variant | Holdout | Unit | AI | Counterexample | CI | Veto | CodeGuard |
 |---|---|---|---|---|---|---|---|---|---|
 | 10055 | s4c6e2bbb9a | D | FAIL | PASS | FAIL | REPRODUCED | PASS | BLOCK | BLOCK |
 | 10055 | s85cce11b6e | A | PASS | PASS | PASS | NOT_PROVIDED | PASS | PASS | PASS |

@@ -73,16 +73,17 @@ def main():
             "usage_records":len(coverage),"attempts_current_records":sum(r["attempts"] for r in rows),
             "archived_attempts":history_attempts,"archived_usage_reported":dict(history_usage),
             "attempts_total_including_archives":sum(r["attempts"] for r in rows)+history_attempts})
-    lines=["# ALICE CodeGuard — Experiment Results", "",
+    lines=["# CodeGuard — Experiment Results", "",
            f"Review records: **{len(rows)}/{len(manifest)}**. AI statuses: {ai_counts}.",
            f"Run fully collected: **{complete}**. Results use original self-built holdout tests for CPE/UVa problems; no official AC/WA submission was made.",
            "", "| Policy | False block | False pass | Review | Automated coverage |",
            "|---|---:|---:|---:|---:|"]
+    display={"traditional":"Traditional CI","any_veto":"Any veto","alice":"CodeGuard","alice_no_repro":"CodeGuard (no reproduction)"}
     for s,m in summary.items():
-        lines.append(f"| {s} | {pct(m['false_block'],m['correct'])} | {pct(m['false_pass'],m['incorrect'])} | {pct(m['reviews'],m['n'])} | {pct(m['n']-m['reviews'],m['n'])} |")
-    lines+=["", "REVIEW is undecided, and is counted separately. ALICE without reproduction is an ablation, not a fourth primary comparison.",
+        lines.append(f"| {display[s]} | {pct(m['false_block'],m['correct'])} | {pct(m['false_pass'],m['incorrect'])} | {pct(m['reviews'],m['n'])} | {pct(m['n']-m['reviews'],m['n'])} |")
+    lines+=["", "REVIEW is undecided, and is counted separately. CodeGuard without reproduction is an ablation, not a fourth primary comparison.",
             f"API usage available for {len(coverage)} records: {dict(usage)}. Calls in current records: {sum(r['attempts'] for r in rows)}. Actual charges not measured.",
-            "", "| Problem | Sample | Variant | Holdout | Unit | AI | Counterexample | CI | Veto | ALICE |",
+            "", "| Problem | Sample | Variant | Holdout | Unit | AI | Counterexample | CI | Veto | CodeGuard |",
             "|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         lines.append("| "+" | ".join(str(r[k]) for k in ["problem_id","sample_id","variant","ground_truth","unit","ai","counterexample","traditional","any_veto","alice"])+" |")

@@ -8,9 +8,9 @@ def main():
     run=ROOT/arg.run_dir;m=load_json(run/"summary.json")
     with (run/"comparison.csv").open(encoding="utf-8-sig",newline="") as f:
         rows=list(csv.DictReader(f))
-    names={"traditional":"傳統 CI","any_veto":"任一否決","alice":"ALICE","alice_no_repro":"ALICE（不驗證反例，消融實驗）"}
+    names={"traditional":"傳統 CI","any_veto":"任一否決","alice":"CodeGuard","alice_no_repro":"CodeGuard（不驗證反例，消融實驗）"}
     valid_ai=sum(m["ai_status"].get(k,0) for k in ("PASS","FAIL","UNKNOWN"))
-    lines=["# ALICE CodeGuard｜五題實驗結果",
+    lines=["# CodeGuard｜五題實驗結果",
            "",f"**實際收錄 {m['records']}/{m['planned']} 份；有效 AI 回覆 {valid_ai}/{m['records']} 份（含 UNKNOWN）。其餘為工具故障或未跑。**",
            "", "## 1. 實驗設定",
            "", "- CPE/UVa：10055、10035、10041、100、10929；每題四版（標準正解、非典型正解、明顯錯誤、隱藏錯誤）。",
@@ -23,14 +23,14 @@ def main():
     for s,met in m["metrics"].items():
         lines.append(f"| {names[s]} | {met['correct_pass']} | {met['incorrect_block']} | {frac(met['false_block'],met['correct'])} | {frac(met['false_pass'],met['incorrect'])} | {frac(met['reviews'],met['n'])} | {frac(met['n']-met['reviews'],met['n'])} |")
     ci=m["metrics"]["traditional"];v=m["metrics"]["any_veto"];a=m["metrics"]["alice"]
-    lines+=["",f"- 傳統 CI 漏放 {ci['false_pass']} 份；ALICE 漏放 {a['false_pass']} 份。", 
-            f"- 任一否決誤擋 {v['false_block']} 份；ALICE 誤擋 {a['false_block']} 份，送複審 {a['reviews']} 份。",
+    lines+=["",f"- 傳統 CI 漏放 {ci['false_pass']} 份；CodeGuard 漏放 {a['false_pass']} 份。",
+            f"- 任一否決誤擋 {v['false_block']} 份；CodeGuard 誤擋 {a['false_block']} 份，送複審 {a['reviews']} 份。",
             "- REVIEW 是未決，沒有自動核准也沒有自動否決，不能將它當作正確分類或宣稱零錯誤。",
-            "- 不驗證反例的 ALICE 為額外消融比較，與正式三組分開解讀。"]
+            "- 不驗證反例的 CodeGuard 為額外消融比較，與正式三組分開解讀。"]
     if all(a[k]==v[k] for k in ["false_block","false_pass","reviews"]):
-        lines.append("- ALICE 與任一否決在本批樣本的錯誤率、複審率相同，尚不能宣稱 ALICE 的分類精度更高。價值在於決策證據可被獨立驗證。")
+        lines.append("- CodeGuard 與任一否決在本批樣本的錯誤率、複審率相同，尚不能宣稱 CodeGuard 的分類精度更高。價值在於決策證據可被獨立驗證。")
     lines+=["", "## 3. 逐樣本紀錄", "",
-            "| 題號 | 樣本 ID | 版本 | 保留測資 | 基本測試 | AI | 反例 | CI | 否決 | ALICE |",
+            "| 題號 | 樣本 ID | 版本 | 保留測資 | 基本測試 | AI | 反例 | CI | 否決 | CodeGuard |",
             "|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         lines.append("| "+" | ".join(r[k] for k in ["problem_id","sample_id","variant","ground_truth","unit","ai","counterexample","traditional","any_veto","alice"])+" |")
@@ -43,7 +43,7 @@ def main():
         lines+= [f"### UVa {row['problem_id']} ｜{row['sample_id']}（{row['variant']}版）",
                   "",f"- AI 原始判斷：{rec['ai'].get('reason','')}",
                   f"- 獨立反例驗證：{rec['counterexample']['status']}",
-                  f"- ALICE 結果：{rec['decisions']['alice']['decision']}，{rec['decisions']['alice']['reason']}"]
+                  f"- CodeGuard 結果：{rec['decisions']['alice']['decision']}，{rec['decisions']['alice']['reason']}"]
         case=rec["counterexample"].get("case",{})
         if case.get("execution",{}).get("status")=="OK":
             inp=case.get("input","");out=case["execution"].get("stdout","");exp=case.get("expected","")

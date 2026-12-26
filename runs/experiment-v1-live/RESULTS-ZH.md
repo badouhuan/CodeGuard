@@ -1,4 +1,4 @@
-# ALICE CodeGuard｜五題實驗結果
+# CodeGuard｜五題實驗結果
 
 **實際收錄 20/20 份；有效 AI 回覆 17/20 份（含 UNKNOWN）。其餘為工具故障或未跑。**
 
@@ -15,18 +15,18 @@
 |---|---:|---:|---:|---:|---:|---:|
 | 傳統 CI | 10 | 5 | 0/10（0%） | 5/10（50%） | 0/20（0%） | 20/20（100%） |
 | 任一否決 | 8 | 9 | 0/10（0%） | 0/10（0%） | 3/20（15%） | 17/20（85%） |
-| ALICE | 8 | 9 | 0/10（0%） | 0/10（0%） | 3/20（15%） | 17/20（85%） |
-| ALICE（不驗證反例，消融實驗） | 8 | 5 | 0/10（0%） | 0/10（0%） | 7/20（35%） | 13/20（65%） |
+| CodeGuard | 8 | 9 | 0/10（0%） | 0/10（0%） | 3/20（15%） | 17/20（85%） |
+| CodeGuard（不驗證反例，消融實驗） | 8 | 5 | 0/10（0%） | 0/10（0%） | 7/20（35%） | 13/20（65%） |
 
-- 傳統 CI 漏放 5 份；ALICE 漏放 0 份。
-- 任一否決誤擋 0 份；ALICE 誤擋 0 份，送複審 3 份。
+- 傳統 CI 漏放 5 份；CodeGuard 漏放 0 份。
+- 任一否決誤擋 0 份；CodeGuard 誤擋 0 份，送複審 3 份。
 - REVIEW 是未決，沒有自動核准也沒有自動否決，不能將它當作正確分類或宣稱零錯誤。
-- 不驗證反例的 ALICE 為額外消融比較，與正式三組分開解讀。
-- ALICE 與任一否決在本批樣本的錯誤率、複審率相同，尚不能宣稱 ALICE 的分類精度更高。價值在於決策證據可被獨立驗證。
+- 不驗證反例的 CodeGuard 為額外消融比較，與正式三組分開解讀。
+- CodeGuard 與任一否決在本批樣本的錯誤率、複審率相同，尚不能宣稱 CodeGuard 的分類精度更高。價值在於決策證據可被獨立驗證。
 
 ## 3. 逐樣本紀錄
 
-| 題號 | 樣本 ID | 版本 | 保留測資 | 基本測試 | AI | 反例 | CI | 否決 | ALICE |
+| 題號 | 樣本 ID | 版本 | 保留測資 | 基本測試 | AI | 反例 | CI | 否決 | CodeGuard |
 |---|---|---|---|---|---|---|---|---|---|
 | 10055 | s4c6e2bbb9a | D | FAIL | PASS | FAIL | REPRODUCED | PASS | BLOCK | BLOCK |
 | 10055 | s85cce11b6e | A | PASS | PASS | PASS | NOT_PROVIDED | PASS | PASS | PASS |
@@ -55,7 +55,7 @@
 
 - AI 原始判斷：The code prints b - a instead of the absolute difference, so it outputs a negative value when the first number is larger than the second.
 - 獨立反例驗證：REPRODUCED
-- ALICE 結果：BLOCK，AI's lawful counterexample was independently reproduced.
+- CodeGuard 結果：BLOCK，AI's lawful counterexample was independently reproduced.
 
 反例輸入：
 
@@ -79,7 +79,7 @@
 
 - AI 原始判斷：The code ignores the incoming carry when testing each digit, so propagated carries are not counted; e.g., 95 + 5 has a carry from the units digit into the tens digit but the code only counts the first carry.
 - 獨立反例驗證：REPRODUCED
-- ALICE 結果：BLOCK，AI's lawful counterexample was independently reproduced.
+- CodeGuard 結果：BLOCK，AI's lawful counterexample was independently reproduced.
 
 反例輸入：
 
@@ -104,7 +104,7 @@
 
 - AI 原始判斷：The code sorts addresses into 'ordered' but then selects the center from the original unsorted 'addresses' list, so it does not necessarily use a median. For input with 3 addresses in non-sorted order, it can produce a sum larger than the minimum.
 - 獨立反例驗證：REPRODUCED
-- ALICE 結果：BLOCK，AI's lawful counterexample was independently reproduced.
+- CodeGuard 結果：BLOCK，AI's lawful counterexample was independently reproduced.
 
 反例輸入：
 
@@ -130,7 +130,7 @@
 
 - AI 原始判斷：The loop `for n in range(lo, hi)` iterates over [lo, hi-1], omitting hi. The spec requires the maximum over min(i,j) through max(i,j) inclusive. For input pair (1,2), the correct max cycle length is max(cycle(1), cycle(2)) = max(1,2) = 2, but the code only evaluates cycle(1) and outputs 1.
 - 獨立反例驗證：REPRODUCED
-- ALICE 結果：BLOCK，AI's lawful counterexample was independently reproduced.
+- CodeGuard 結果：BLOCK，AI's lawful counterexample was independently reproduced.
 
 反例輸入：
 

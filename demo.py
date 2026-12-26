@@ -24,7 +24,7 @@ def main():
     for name in ("traditional","any_veto","alice"):
         out=decision(record,name,[saved["unit"],saved["static"],saved["ai"]],counter if name=="alice" else None)
         assert out==saved["decisions"][name]
-        print(name.upper(),out["decision"],"-",out["reason"])
+        print("CODEGUARD" if name=="alice" else name.upper(),out["decision"],"-",out["reason"])
     print("Holdout label:",labels[record["sample_id"]]["expected"],"(verified by validate_dataset.py)")
 if __name__=="__main__":
     main()
