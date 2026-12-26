@@ -12,7 +12,7 @@
 
 ## 結果使用說明
 
-開啟 runs/experiment-v1-live/RESULTS-ZH.md 看報告，comparison.csv 看逐筆比較表，summary.json 看計數及用量。正式觀測目前 17 個有效 AI 判斷、3 個未決，ALICE 與任一否決在本批分類結果相同。相對於未驗證反例的治理版本，獨立重現提升自動決策覆蓋率從 65% 至 85%。五題樣本規模不足以支持普遍優越性。
+開啟 runs/experiment-v1-live/RESULTS-ZH.md 看報告，comparison.csv 看逐筆比較表，summary.json 看計數及用量。正式觀測目前 17 個有效 AI 判斷、3 個未決，CodeGuard 與任一否決在本批分類結果相同。相對於未驗證反例的治理版本，獨立重現提升自動決策覆蓋率從 65% 至 85%。五題樣本規模不足以支持普遍優越性。
 
 執行 python demo.py 可展示 10055 的真實反例，python audit.py 可不需 API 驗證歷史結果。
 執行 pwsh -File Resume-Experiment.ps1 -RetryErrors 將跳過已有效的判斷，只補跑故障或未完成的樣本。

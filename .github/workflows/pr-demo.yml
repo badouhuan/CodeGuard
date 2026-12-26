@@ -1,4 +1,4 @@
-name: ALICE PR demonstration
+name: CodeGuard PR demonstration
 on:
   push:
   pull_request:
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  alice-pr-gate:
+  codeguard-pr-gate:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -22,5 +22,5 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: alice-pr-decision
+          name: codeguard-pr-decision
           path: runs/pr-demo/

@@ -1,2 +1,2 @@
-"""ALICE CodeGuard."""
+"""CodeGuard."""
 
