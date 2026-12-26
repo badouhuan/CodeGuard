@@ -1,0 +1,26 @@
+name: ALICE PR demonstration
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  alice-pr-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recheck candidate with archived model evidence
+        run: python pr_gate.py
+      - name: Save evidence and decision
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: alice-pr-decision
+          path: runs/pr-demo/
