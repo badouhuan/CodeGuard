@@ -1,0 +1,128 @@
+{
+  "sample": {
+    "sample_id": "s9ae27bda0b",
+    "problem_id": "10035",
+    "sha256": "2fd55cfed49f88528b1d782df8898bda6ee6e90e937f628cbe10487abc8046d5",
+    "file": "samples/s9ae27bda0b.py"
+  },
+  "unit": {
+    "sample_id": "s9ae27bda0b",
+    "sha256": "2fd55cfed49f88528b1d782df8898bda6ee6e90e937f628cbe10487abc8046d5",
+    "kind": "unit",
+    "status": "PASS",
+    "cases": [
+      {
+        "status": "PASS",
+        "input": "123 456\n5 5\n555 555\n0 0\n",
+        "expected": "No carry operation.\n1 carry operation.\n3 carry operations.\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "No carry operation.\n1 carry operation.\n3 carry operations.\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.109
+        }
+      },
+      {
+        "status": "PASS",
+        "input": "123 594\n10 20\n0 0\n",
+        "expected": "1 carry operation.\nNo carry operation.\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "1 carry operation.\nNo carry operation.\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.094
+        }
+      }
+    ],
+    "test_count": 2,
+    "evidence_id": "bfacf06ee595cb0db2d2a5ed"
+  },
+  "static": {
+    "sample_id": "s9ae27bda0b",
+    "sha256": "2fd55cfed49f88528b1d782df8898bda6ee6e90e937f628cbe10487abc8046d5",
+    "kind": "static",
+    "status": "PASS",
+    "engine": "stdlib-ast-v1",
+    "warnings": [],
+    "evidence_id": "b6f0a21f7ba12b99ff4b3eaa"
+  },
+  "ai": {
+    "sample_id": "s9ae27bda0b",
+    "sha256": "2fd55cfed49f88528b1d782df8898bda6ee6e90e937f628cbe10487abc8046d5",
+    "kind": "ai",
+    "status": "NOT_RUN",
+    "provider": "THU",
+    "requested_model": "ornith-35b",
+    "signature": "5c2800db2d22d569b70ee126559ec7210f852817c9f74914ebcd38dce36f9868",
+    "temperature": 0,
+    "max_tokens": 1600,
+    "transport": "pwsh",
+    "attempts": 0,
+    "reason": "Offline mode",
+    "evidence_id": "3d143220e00cd47c55b2de0a"
+  },
+  "counterexample": {
+    "sample_id": "s9ae27bda0b",
+    "sha256": "2fd55cfed49f88528b1d782df8898bda6ee6e90e937f628cbe10487abc8046d5",
+    "kind": "counterexample",
+    "status": "NOT_PROVIDED",
+    "evidence_id": "cadb85a463fe162564404890"
+  },
+  "timestamp_utc": "2026-12-25T17:22:45.544931+00:00",
+  "decisions": {
+    "traditional": {
+      "sample_id": "s9ae27bda0b",
+      "sha256": "2fd55cfed49f88528b1d782df8898bda6ee6e90e937f628cbe10487abc8046d5",
+      "strategy": "traditional",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests and syntax check passed.",
+      "evidence_ids": [
+        "bfacf06ee595cb0db2d2a5ed",
+        "b6f0a21f7ba12b99ff4b3eaa"
+      ]
+    },
+    "any_veto": {
+      "sample_id": "s9ae27bda0b",
+      "sha256": "2fd55cfed49f88528b1d782df8898bda6ee6e90e937f628cbe10487abc8046d5",
+      "strategy": "any_veto",
+      "policy_version": "1.0",
+      "decision": "REVIEW",
+      "reason": "AI review missing, unavailable, or uncertain.",
+      "evidence_ids": [
+        "bfacf06ee595cb0db2d2a5ed",
+        "b6f0a21f7ba12b99ff4b3eaa",
+        "3d143220e00cd47c55b2de0a"
+      ]
+    },
+    "alice": {
+      "sample_id": "s9ae27bda0b",
+      "sha256": "2fd55cfed49f88528b1d782df8898bda6ee6e90e937f628cbe10487abc8046d5",
+      "strategy": "alice",
+      "policy_version": "1.0",
+      "decision": "REVIEW",
+      "reason": "AI review missing, unavailable, or uncertain.",
+      "evidence_ids": [
+        "bfacf06ee595cb0db2d2a5ed",
+        "b6f0a21f7ba12b99ff4b3eaa",
+        "3d143220e00cd47c55b2de0a",
+        "cadb85a463fe162564404890"
+      ]
+    },
+    "alice_no_repro": {
+      "sample_id": "s9ae27bda0b",
+      "sha256": "2fd55cfed49f88528b1d782df8898bda6ee6e90e937f628cbe10487abc8046d5",
+      "strategy": "alice_no_repro",
+      "policy_version": "1.0",
+      "decision": "REVIEW",
+      "reason": "AI review missing, unavailable, or uncertain.",
+      "evidence_ids": [
+        "bfacf06ee595cb0db2d2a5ed",
+        "b6f0a21f7ba12b99ff4b3eaa",
+        "3d143220e00cd47c55b2de0a"
+      ]
+    }
+  }
+}

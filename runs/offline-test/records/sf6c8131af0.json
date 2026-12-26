@@ -1,0 +1,128 @@
+{
+  "sample": {
+    "sample_id": "sf6c8131af0",
+    "problem_id": "10035",
+    "sha256": "3f492eabf8d3ad075475ea77c15582c565f40938b9239004e2d83e3cfaef0a23",
+    "file": "samples/sf6c8131af0.py"
+  },
+  "unit": {
+    "sample_id": "sf6c8131af0",
+    "sha256": "3f492eabf8d3ad075475ea77c15582c565f40938b9239004e2d83e3cfaef0a23",
+    "kind": "unit",
+    "status": "PASS",
+    "cases": [
+      {
+        "status": "PASS",
+        "input": "123 456\n5 5\n555 555\n0 0\n",
+        "expected": "No carry operation.\n1 carry operation.\n3 carry operations.\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "No carry operation.\n1 carry operation.\n3 carry operations.\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.094
+        }
+      },
+      {
+        "status": "PASS",
+        "input": "123 594\n10 20\n0 0\n",
+        "expected": "1 carry operation.\nNo carry operation.\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "1 carry operation.\nNo carry operation.\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.125
+        }
+      }
+    ],
+    "test_count": 2,
+    "evidence_id": "7e5397da317a6fd195411372"
+  },
+  "static": {
+    "sample_id": "sf6c8131af0",
+    "sha256": "3f492eabf8d3ad075475ea77c15582c565f40938b9239004e2d83e3cfaef0a23",
+    "kind": "static",
+    "status": "PASS",
+    "engine": "stdlib-ast-v1",
+    "warnings": [],
+    "evidence_id": "844a82184982526fe8876fb4"
+  },
+  "ai": {
+    "sample_id": "sf6c8131af0",
+    "sha256": "3f492eabf8d3ad075475ea77c15582c565f40938b9239004e2d83e3cfaef0a23",
+    "kind": "ai",
+    "status": "NOT_RUN",
+    "provider": "THU",
+    "requested_model": "ornith-35b",
+    "signature": "74f6abc7d5339300c8956aea6736fae9b056d111d2a7c99a1e8ff6b5d17a3d02",
+    "temperature": 0,
+    "max_tokens": 1600,
+    "transport": "pwsh",
+    "attempts": 0,
+    "reason": "Offline mode",
+    "evidence_id": "6a5fe2f5d3cfd533ac455180"
+  },
+  "counterexample": {
+    "sample_id": "sf6c8131af0",
+    "sha256": "3f492eabf8d3ad075475ea77c15582c565f40938b9239004e2d83e3cfaef0a23",
+    "kind": "counterexample",
+    "status": "NOT_PROVIDED",
+    "evidence_id": "1987b9512cf4d356041579a3"
+  },
+  "timestamp_utc": "2026-12-25T17:22:45.975667+00:00",
+  "decisions": {
+    "traditional": {
+      "sample_id": "sf6c8131af0",
+      "sha256": "3f492eabf8d3ad075475ea77c15582c565f40938b9239004e2d83e3cfaef0a23",
+      "strategy": "traditional",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests and syntax check passed.",
+      "evidence_ids": [
+        "7e5397da317a6fd195411372",
+        "844a82184982526fe8876fb4"
+      ]
+    },
+    "any_veto": {
+      "sample_id": "sf6c8131af0",
+      "sha256": "3f492eabf8d3ad075475ea77c15582c565f40938b9239004e2d83e3cfaef0a23",
+      "strategy": "any_veto",
+      "policy_version": "1.0",
+      "decision": "REVIEW",
+      "reason": "AI review missing, unavailable, or uncertain.",
+      "evidence_ids": [
+        "7e5397da317a6fd195411372",
+        "844a82184982526fe8876fb4",
+        "6a5fe2f5d3cfd533ac455180"
+      ]
+    },
+    "alice": {
+      "sample_id": "sf6c8131af0",
+      "sha256": "3f492eabf8d3ad075475ea77c15582c565f40938b9239004e2d83e3cfaef0a23",
+      "strategy": "alice",
+      "policy_version": "1.0",
+      "decision": "REVIEW",
+      "reason": "AI review missing, unavailable, or uncertain.",
+      "evidence_ids": [
+        "7e5397da317a6fd195411372",
+        "844a82184982526fe8876fb4",
+        "6a5fe2f5d3cfd533ac455180",
+        "1987b9512cf4d356041579a3"
+      ]
+    },
+    "alice_no_repro": {
+      "sample_id": "sf6c8131af0",
+      "sha256": "3f492eabf8d3ad075475ea77c15582c565f40938b9239004e2d83e3cfaef0a23",
+      "strategy": "alice_no_repro",
+      "policy_version": "1.0",
+      "decision": "REVIEW",
+      "reason": "AI review missing, unavailable, or uncertain.",
+      "evidence_ids": [
+        "7e5397da317a6fd195411372",
+        "844a82184982526fe8876fb4",
+        "6a5fe2f5d3cfd533ac455180"
+      ]
+    }
+  }
+}

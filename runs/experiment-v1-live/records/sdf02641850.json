@@ -1,0 +1,140 @@
+{
+  "sample": {
+    "sample_id": "sdf02641850",
+    "problem_id": "10041",
+    "sha256": "c8c64cfff2d7002adb207a9fad0426f04f2440adbda3fac0a88f995280449f67",
+    "file": "samples/sdf02641850.py"
+  },
+  "unit": {
+    "sample_id": "sdf02641850",
+    "sha256": "c8c64cfff2d7002adb207a9fad0426f04f2440adbda3fac0a88f995280449f67",
+    "kind": "unit",
+    "status": "PASS",
+    "cases": [
+      {
+        "status": "PASS",
+        "input": "3\n3 1 2 10\n2 2 4\n1 42\n",
+        "expected": "9\n2\n0\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "9\n2\n0\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.094
+        }
+      },
+      {
+        "status": "PASS",
+        "input": "2\n4 5 5 7 8\n3 3 3 3\n",
+        "expected": "5\n0\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "5\n0\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.094
+        }
+      }
+    ],
+    "test_count": 2,
+    "evidence_id": "32d017610b7e262a176466ba"
+  },
+  "static": {
+    "sample_id": "sdf02641850",
+    "sha256": "c8c64cfff2d7002adb207a9fad0426f04f2440adbda3fac0a88f995280449f67",
+    "kind": "static",
+    "status": "PASS",
+    "engine": "stdlib-ast-v1",
+    "warnings": [],
+    "evidence_id": "497494fda553fae817bf878e"
+  },
+  "ai": {
+    "sample_id": "sdf02641850",
+    "sha256": "c8c64cfff2d7002adb207a9fad0426f04f2440adbda3fac0a88f995280449f67",
+    "kind": "ai",
+    "status": "PASS",
+    "provider": "THU",
+    "requested_model": "ornith-35b",
+    "signature": "95a97748a325de8bdf1281440a620c6df2fd3b9a526f5e46dfb9a85823204200",
+    "temperature": 0,
+    "max_tokens": 1600,
+    "transport": "pwsh",
+    "attempts": 1,
+    "response_id": "chatcmpl-8f4d5bc25fd25cd4",
+    "resolved_model": "ornith-35b",
+    "usage": {
+      "completion_tokens": 651,
+      "prompt_tokens": 1401,
+      "total_tokens": 2052
+    },
+    "finish_reason": "stop",
+    "raw_content": "{\"verdict\":\"PASS\",\"reason\":\"The code selects an upper median for each case, which minimizes the sum of absolute distances; it reads all cases and prints one result per case.\",\"counterexample_input\":null,\"style_notes\":[]}",
+    "elapsed_s": 11.5,
+    "reason": "The code selects an upper median for each case, which minimizes the sum of absolute distances; it reads all cases and prints one result per case.",
+    "counterexample_input": null,
+    "style_notes": [],
+    "evidence_id": "be3afb6305e8cc162ddb9f7e"
+  },
+  "counterexample": {
+    "sample_id": "sdf02641850",
+    "sha256": "c8c64cfff2d7002adb207a9fad0426f04f2440adbda3fac0a88f995280449f67",
+    "kind": "counterexample",
+    "status": "NOT_PROVIDED",
+    "evidence_id": "8263b094e168b410ab4cbd27"
+  },
+  "timestamp_utc": "2026-12-25T17:26:21.485916+00:00",
+  "decisions": {
+    "traditional": {
+      "sample_id": "sdf02641850",
+      "sha256": "c8c64cfff2d7002adb207a9fad0426f04f2440adbda3fac0a88f995280449f67",
+      "strategy": "traditional",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests and syntax check passed.",
+      "evidence_ids": [
+        "32d017610b7e262a176466ba",
+        "497494fda553fae817bf878e"
+      ]
+    },
+    "any_veto": {
+      "sample_id": "sdf02641850",
+      "sha256": "c8c64cfff2d7002adb207a9fad0426f04f2440adbda3fac0a88f995280449f67",
+      "strategy": "any_veto",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests passed and no functional defect was reported.",
+      "evidence_ids": [
+        "32d017610b7e262a176466ba",
+        "497494fda553fae817bf878e",
+        "be3afb6305e8cc162ddb9f7e"
+      ]
+    },
+    "alice": {
+      "sample_id": "sdf02641850",
+      "sha256": "c8c64cfff2d7002adb207a9fad0426f04f2440adbda3fac0a88f995280449f67",
+      "strategy": "alice",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests passed and no functional defect was reported.",
+      "evidence_ids": [
+        "32d017610b7e262a176466ba",
+        "497494fda553fae817bf878e",
+        "be3afb6305e8cc162ddb9f7e",
+        "8263b094e168b410ab4cbd27"
+      ]
+    },
+    "alice_no_repro": {
+      "sample_id": "sdf02641850",
+      "sha256": "c8c64cfff2d7002adb207a9fad0426f04f2440adbda3fac0a88f995280449f67",
+      "strategy": "alice_no_repro",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests passed and no functional defect was reported.",
+      "evidence_ids": [
+        "32d017610b7e262a176466ba",
+        "497494fda553fae817bf878e",
+        "be3afb6305e8cc162ddb9f7e"
+      ]
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "sample": {
+    "sample_id": "sd6e73c7d03",
+    "problem_id": "10041",
+    "sha256": "6579a0b4e8d767d66b01d3fb8d94bc6eff3ef63ddce90eac15b73011de1c1a04",
+    "file": "samples/sd6e73c7d03.py"
+  },
+  "unit": {
+    "sample_id": "sd6e73c7d03",
+    "sha256": "6579a0b4e8d767d66b01d3fb8d94bc6eff3ef63ddce90eac15b73011de1c1a04",
+    "kind": "unit",
+    "status": "PASS",
+    "cases": [
+      {
+        "status": "PASS",
+        "input": "3\n3 1 2 10\n2 2 4\n1 42\n",
+        "expected": "9\n2\n0\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "9\n2\n0\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.078
+        }
+      },
+      {
+        "status": "PASS",
+        "input": "2\n4 5 5 7 8\n3 3 3 3\n",
+        "expected": "5\n0\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "5\n0\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.094
+        }
+      }
+    ],
+    "test_count": 2,
+    "evidence_id": "e2d5ee7abe4658cee6f1cc8b"
+  },
+  "static": {
+    "sample_id": "sd6e73c7d03",
+    "sha256": "6579a0b4e8d767d66b01d3fb8d94bc6eff3ef63ddce90eac15b73011de1c1a04",
+    "kind": "static",
+    "status": "PASS",
+    "engine": "stdlib-ast-v1",
+    "warnings": [],
+    "evidence_id": "e9dde2b7d1556ecef741085e"
+  },
+  "ai": {
+    "sample_id": "sd6e73c7d03",
+    "sha256": "6579a0b4e8d767d66b01d3fb8d94bc6eff3ef63ddce90eac15b73011de1c1a04",
+    "kind": "ai",
+    "status": "NOT_RUN",
+    "provider": "THU",
+    "requested_model": "ornith-35b",
+    "signature": "12f69985eadda9443cc76ca7aac5fd0836eee46566031b133913696e694d20b2",
+    "temperature": 0,
+    "max_tokens": 1600,
+    "transport": "pwsh",
+    "attempts": 0,
+    "reason": "Offline mode",
+    "evidence_id": "35039b9054aa307cb05c3c7f"
+  },
+  "counterexample": {
+    "sample_id": "sd6e73c7d03",
+    "sha256": "6579a0b4e8d767d66b01d3fb8d94bc6eff3ef63ddce90eac15b73011de1c1a04",
+    "kind": "counterexample",
+    "status": "NOT_PROVIDED",
+    "evidence_id": "9f38f9f2a8de580fa83135b4"
+  },
+  "timestamp_utc": "2026-12-25T17:22:46.336573+00:00",
+  "decisions": {
+    "traditional": {
+      "sample_id": "sd6e73c7d03",
+      "sha256": "6579a0b4e8d767d66b01d3fb8d94bc6eff3ef63ddce90eac15b73011de1c1a04",
+      "strategy": "traditional",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests and syntax check passed.",
+      "evidence_ids": [
+        "e2d5ee7abe4658cee6f1cc8b",
+        "e9dde2b7d1556ecef741085e"
+      ]
+    },
+    "any_veto": {
+      "sample_id": "sd6e73c7d03",
+      "sha256": "6579a0b4e8d767d66b01d3fb8d94bc6eff3ef63ddce90eac15b73011de1c1a04",
+      "strategy": "any_veto",
+      "policy_version": "1.0",
+      "decision": "REVIEW",
+      "reason": "AI review missing, unavailable, or uncertain.",
+      "evidence_ids": [
+        "e2d5ee7abe4658cee6f1cc8b",
+        "e9dde2b7d1556ecef741085e",
+        "35039b9054aa307cb05c3c7f"
+      ]
+    },
+    "alice": {
+      "sample_id": "sd6e73c7d03",
+      "sha256": "6579a0b4e8d767d66b01d3fb8d94bc6eff3ef63ddce90eac15b73011de1c1a04",
+      "strategy": "alice",
+      "policy_version": "1.0",
+      "decision": "REVIEW",
+      "reason": "AI review missing, unavailable, or uncertain.",
+      "evidence_ids": [
+        "e2d5ee7abe4658cee6f1cc8b",
+        "e9dde2b7d1556ecef741085e",
+        "35039b9054aa307cb05c3c7f",
+        "9f38f9f2a8de580fa83135b4"
+      ]
+    },
+    "alice_no_repro": {
+      "sample_id": "sd6e73c7d03",
+      "sha256": "6579a0b4e8d767d66b01d3fb8d94bc6eff3ef63ddce90eac15b73011de1c1a04",
+      "strategy": "alice_no_repro",
+      "policy_version": "1.0",
+      "decision": "REVIEW",
+      "reason": "AI review missing, unavailable, or uncertain.",
+      "evidence_ids": [
+        "e2d5ee7abe4658cee6f1cc8b",
+        "e9dde2b7d1556ecef741085e",
+        "35039b9054aa307cb05c3c7f"
+      ]
+    }
+  }
+}

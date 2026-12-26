@@ -1,0 +1,152 @@
+{
+  "sample": {
+    "sample_id": "s87f6b7a7da",
+    "problem_id": "10929",
+    "sha256": "3f445574c6223803855b58bb214e4a68fe367421818d7abedb91bec39f94b875",
+    "file": "samples/s87f6b7a7da.py"
+  },
+  "unit": {
+    "sample_id": "s87f6b7a7da",
+    "sha256": "3f445574c6223803855b58bb214e4a68fe367421818d7abedb91bec39f94b875",
+    "kind": "unit",
+    "status": "FAIL",
+    "cases": [
+      {
+        "status": "FAIL",
+        "input": "121\n123\n1001\n101\n0\n",
+        "expected": "121 is a multiple of 11.\n123 is not a multiple of 11.\n1001 is a multiple of 11.\n101 is not a multiple of 11.\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "121 is not a multiple of 11.\n123 is not a multiple of 11.\n1001 is not a multiple of 11.\n101 is not a multiple of 11.\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.141
+        }
+      },
+      {
+        "status": "FAIL",
+        "input": "11\n132\n10\n0\n",
+        "expected": "11 is a multiple of 11.\n132 is a multiple of 11.\n10 is not a multiple of 11.\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "11 is not a multiple of 11.\n132 is not a multiple of 11.\n10 is not a multiple of 11.\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.109
+        }
+      }
+    ],
+    "test_count": 2,
+    "evidence_id": "b081feab43dd880b18a1df44"
+  },
+  "static": {
+    "sample_id": "s87f6b7a7da",
+    "sha256": "3f445574c6223803855b58bb214e4a68fe367421818d7abedb91bec39f94b875",
+    "kind": "static",
+    "status": "PASS",
+    "engine": "stdlib-ast-v1",
+    "warnings": [],
+    "evidence_id": "e7664e795e676bba0c19d25c"
+  },
+  "ai": {
+    "sample_id": "s87f6b7a7da",
+    "sha256": "3f445574c6223803855b58bb214e4a68fe367421818d7abedb91bec39f94b875",
+    "kind": "ai",
+    "status": "FAIL",
+    "provider": "THU",
+    "requested_model": "ornith-35b",
+    "signature": "5b8b580c1089b52b5b138ff5d2165f672d0b4b84455b852220a13b771d71bdf5",
+    "temperature": 0,
+    "max_tokens": 1600,
+    "transport": "pwsh",
+    "attempts": 1,
+    "response_id": "chatcmpl-bfdbc7a3e52a3040",
+    "resolved_model": "ornith-35b",
+    "usage": {
+      "completion_tokens": 836,
+      "prompt_tokens": 1381,
+      "total_tokens": 2217
+    },
+    "finish_reason": "stop",
+    "raw_content": "{\"verdict\":\"FAIL\",\"reason\":\"The code tests remainder 1 instead of 0, so actual multiples of 11 are reported as not multiples and numbers congruent to 1 mod 11 are reported as multiples.\",\"counterexample_input\":\"11\\n0\\n\",\"style_notes\":[]}",
+    "elapsed_s": 14.531,
+    "reason": "The code tests remainder 1 instead of 0, so actual multiples of 11 are reported as not multiples and numbers congruent to 1 mod 11 are reported as multiples.",
+    "counterexample_input": "11\n0\n",
+    "style_notes": [],
+    "evidence_id": "2c94faebaad3016fee392128"
+  },
+  "counterexample": {
+    "sample_id": "s87f6b7a7da",
+    "sha256": "3f445574c6223803855b58bb214e4a68fe367421818d7abedb91bec39f94b875",
+    "kind": "counterexample",
+    "status": "REPRODUCED",
+    "case": {
+      "status": "FAIL",
+      "input": "11\n0\n",
+      "expected": "11 is a multiple of 11.\n",
+      "execution": {
+        "status": "OK",
+        "stdout": "11 is not a multiple of 11.\n",
+        "stderr": "",
+        "exit_code": 0,
+        "elapsed_s": 0.094
+      }
+    },
+    "evidence_id": "fe208dc93ceba43124dcaa12"
+  },
+  "timestamp_utc": "2026-12-25T17:31:31.798908+00:00",
+  "decisions": {
+    "traditional": {
+      "sample_id": "s87f6b7a7da",
+      "sha256": "3f445574c6223803855b58bb214e4a68fe367421818d7abedb91bec39f94b875",
+      "strategy": "traditional",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "A basic test or syntax check failed.",
+      "evidence_ids": [
+        "b081feab43dd880b18a1df44",
+        "e7664e795e676bba0c19d25c"
+      ]
+    },
+    "any_veto": {
+      "sample_id": "s87f6b7a7da",
+      "sha256": "3f445574c6223803855b58bb214e4a68fe367421818d7abedb91bec39f94b875",
+      "strategy": "any_veto",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "A basic test or syntax check failed.",
+      "evidence_ids": [
+        "b081feab43dd880b18a1df44",
+        "e7664e795e676bba0c19d25c",
+        "2c94faebaad3016fee392128"
+      ]
+    },
+    "alice": {
+      "sample_id": "s87f6b7a7da",
+      "sha256": "3f445574c6223803855b58bb214e4a68fe367421818d7abedb91bec39f94b875",
+      "strategy": "alice",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "A basic test or syntax check failed.",
+      "evidence_ids": [
+        "b081feab43dd880b18a1df44",
+        "e7664e795e676bba0c19d25c",
+        "2c94faebaad3016fee392128",
+        "fe208dc93ceba43124dcaa12"
+      ]
+    },
+    "alice_no_repro": {
+      "sample_id": "s87f6b7a7da",
+      "sha256": "3f445574c6223803855b58bb214e4a68fe367421818d7abedb91bec39f94b875",
+      "strategy": "alice_no_repro",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "A basic test or syntax check failed.",
+      "evidence_ids": [
+        "b081feab43dd880b18a1df44",
+        "e7664e795e676bba0c19d25c",
+        "2c94faebaad3016fee392128"
+      ]
+    }
+  }
+}

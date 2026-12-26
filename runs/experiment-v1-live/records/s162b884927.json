@@ -1,0 +1,154 @@
+{
+  "sample": {
+    "sample_id": "s162b884927",
+    "problem_id": "100",
+    "sha256": "b960793f4fcb0eed453bf4728993e54136c8741153d5185f53958130af094b9a",
+    "file": "samples/s162b884927.py"
+  },
+  "unit": {
+    "sample_id": "s162b884927",
+    "sha256": "b960793f4fcb0eed453bf4728993e54136c8741153d5185f53958130af094b9a",
+    "kind": "unit",
+    "status": "FAIL",
+    "cases": [
+      {
+        "status": "FAIL",
+        "input": "1 10\n100 200\n201 210\n",
+        "expected": "1 10 20\n100 200 125\n201 210 89\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "1 10 19\n100 200 124\n201 210 88\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.141
+        }
+      },
+      {
+        "status": "FAIL",
+        "input": "10 1\n900 1000\n",
+        "expected": "10 1 20\n900 1000 174\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "10 1 19\n900 1000 173\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.109
+        }
+      }
+    ],
+    "test_count": 2,
+    "evidence_id": "b07e1dd3c9fcda6885f02ed0"
+  },
+  "static": {
+    "sample_id": "s162b884927",
+    "sha256": "b960793f4fcb0eed453bf4728993e54136c8741153d5185f53958130af094b9a",
+    "kind": "static",
+    "status": "PASS",
+    "engine": "stdlib-ast-v1",
+    "warnings": [],
+    "evidence_id": "0245504d6ebe89fe543f2244"
+  },
+  "ai": {
+    "sample_id": "s162b884927",
+    "sha256": "b960793f4fcb0eed453bf4728993e54136c8741153d5185f53958130af094b9a",
+    "kind": "ai",
+    "status": "FAIL",
+    "provider": "THU",
+    "requested_model": "ornith-35b",
+    "signature": "943b8ecf71b0d3a2394dae962a6ad20008b4b23a825a90deb211f419e277090e",
+    "temperature": 0,
+    "max_tokens": 1600,
+    "transport": "pwsh",
+    "attempts": 1,
+    "response_id": "chatcmpl-9e18dd81cc568730",
+    "resolved_model": "ornith-35b",
+    "usage": {
+      "completion_tokens": 1216,
+      "prompt_tokens": 1482,
+      "total_tokens": 2698
+    },
+    "finish_reason": "stop",
+    "raw_content": "{\"verdict\":\"FAIL\",\"reason\":\"The cycle function counts the number of transitions (steps) rather than the number of terms in the sequence. The problem requires counting all terms including n and the final 1. For n=1, the sequence is [1] (1 term), but cycle(1) returns 0. For n=9, the sequence has 20 terms, but cycle(9) returns 19. The fix is to return count + 1 instead of count.\",\"counterexample_input\":\"1 1\",\"style_notes\":[\"The initial assignment best = cycle(lo) is redundant since the for loop already starts at lo and will recompute cycle(lo).\"]}",
+    "elapsed_s": 19.297,
+    "reason": "The cycle function counts the number of transitions (steps) rather than the number of terms in the sequence. The problem requires counting all terms including n and the final 1. For n=1, the sequence is [1] (1 term), but cycle(1) returns 0. For n=9, the sequence has 20 terms, but cycle(9) returns 19. The fix is to return count + 1 instead of count.",
+    "counterexample_input": "1 1",
+    "style_notes": [
+      "The initial assignment best = cycle(lo) is redundant since the for loop already starts at lo and will recompute cycle(lo)."
+    ],
+    "evidence_id": "ff518e335832be322d91e2ca"
+  },
+  "counterexample": {
+    "sample_id": "s162b884927",
+    "sha256": "b960793f4fcb0eed453bf4728993e54136c8741153d5185f53958130af094b9a",
+    "kind": "counterexample",
+    "status": "REPRODUCED",
+    "case": {
+      "status": "FAIL",
+      "input": "1 1\n",
+      "expected": "1 1 1\n",
+      "execution": {
+        "status": "OK",
+        "stdout": "1 1 0\n",
+        "stderr": "",
+        "exit_code": 0,
+        "elapsed_s": 0.125
+      }
+    },
+    "evidence_id": "7eaa435ffde0683050cfcefb"
+  },
+  "timestamp_utc": "2026-12-25T17:34:19.587677+00:00",
+  "decisions": {
+    "traditional": {
+      "sample_id": "s162b884927",
+      "sha256": "b960793f4fcb0eed453bf4728993e54136c8741153d5185f53958130af094b9a",
+      "strategy": "traditional",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "A basic test or syntax check failed.",
+      "evidence_ids": [
+        "b07e1dd3c9fcda6885f02ed0",
+        "0245504d6ebe89fe543f2244"
+      ]
+    },
+    "any_veto": {
+      "sample_id": "s162b884927",
+      "sha256": "b960793f4fcb0eed453bf4728993e54136c8741153d5185f53958130af094b9a",
+      "strategy": "any_veto",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "A basic test or syntax check failed.",
+      "evidence_ids": [
+        "b07e1dd3c9fcda6885f02ed0",
+        "0245504d6ebe89fe543f2244",
+        "ff518e335832be322d91e2ca"
+      ]
+    },
+    "alice": {
+      "sample_id": "s162b884927",
+      "sha256": "b960793f4fcb0eed453bf4728993e54136c8741153d5185f53958130af094b9a",
+      "strategy": "alice",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "A basic test or syntax check failed.",
+      "evidence_ids": [
+        "b07e1dd3c9fcda6885f02ed0",
+        "0245504d6ebe89fe543f2244",
+        "ff518e335832be322d91e2ca",
+        "7eaa435ffde0683050cfcefb"
+      ]
+    },
+    "alice_no_repro": {
+      "sample_id": "s162b884927",
+      "sha256": "b960793f4fcb0eed453bf4728993e54136c8741153d5185f53958130af094b9a",
+      "strategy": "alice_no_repro",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "A basic test or syntax check failed.",
+      "evidence_ids": [
+        "b07e1dd3c9fcda6885f02ed0",
+        "0245504d6ebe89fe543f2244",
+        "ff518e335832be322d91e2ca"
+      ]
+    }
+  }
+}

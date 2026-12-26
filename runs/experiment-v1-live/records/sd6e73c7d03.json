@@ -1,0 +1,140 @@
+{
+  "sample": {
+    "sample_id": "sd6e73c7d03",
+    "problem_id": "10041",
+    "sha256": "6579a0b4e8d767d66b01d3fb8d94bc6eff3ef63ddce90eac15b73011de1c1a04",
+    "file": "samples/sd6e73c7d03.py"
+  },
+  "unit": {
+    "sample_id": "sd6e73c7d03",
+    "sha256": "6579a0b4e8d767d66b01d3fb8d94bc6eff3ef63ddce90eac15b73011de1c1a04",
+    "kind": "unit",
+    "status": "PASS",
+    "cases": [
+      {
+        "status": "PASS",
+        "input": "3\n3 1 2 10\n2 2 4\n1 42\n",
+        "expected": "9\n2\n0\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "9\n2\n0\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.109
+        }
+      },
+      {
+        "status": "PASS",
+        "input": "2\n4 5 5 7 8\n3 3 3 3\n",
+        "expected": "5\n0\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "5\n0\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.079
+        }
+      }
+    ],
+    "test_count": 2,
+    "evidence_id": "25cbeab22d887031047a3f43"
+  },
+  "static": {
+    "sample_id": "sd6e73c7d03",
+    "sha256": "6579a0b4e8d767d66b01d3fb8d94bc6eff3ef63ddce90eac15b73011de1c1a04",
+    "kind": "static",
+    "status": "PASS",
+    "engine": "stdlib-ast-v1",
+    "warnings": [],
+    "evidence_id": "e9dde2b7d1556ecef741085e"
+  },
+  "ai": {
+    "sample_id": "sd6e73c7d03",
+    "sha256": "6579a0b4e8d767d66b01d3fb8d94bc6eff3ef63ddce90eac15b73011de1c1a04",
+    "kind": "ai",
+    "status": "PASS",
+    "provider": "THU",
+    "requested_model": "ornith-35b",
+    "signature": "12f69985eadda9443cc76ca7aac5fd0836eee46566031b133913696e694d20b2",
+    "temperature": 0,
+    "max_tokens": 1600,
+    "transport": "pwsh",
+    "attempts": 1,
+    "response_id": "chatcmpl-ad79b767f08ea95b",
+    "resolved_model": "ornith-35b",
+    "usage": {
+      "completion_tokens": 1158,
+      "prompt_tokens": 1398,
+      "total_tokens": 2556
+    },
+    "finish_reason": "stop",
+    "raw_content": "{\"verdict\":\"PASS\",\"reason\":\"The code sorts each case and sums paired extreme differences, which equals the minimum sum of absolute deviations for any number of points; it handles r=1, repeated values, and arbitrary whitespace, and prints one result per case.\",\"counterexample_input\":null,\"style_notes\":[]}",
+    "elapsed_s": 18.328,
+    "reason": "The code sorts each case and sums paired extreme differences, which equals the minimum sum of absolute deviations for any number of points; it handles r=1, repeated values, and arbitrary whitespace, and prints one result per case.",
+    "counterexample_input": null,
+    "style_notes": [],
+    "evidence_id": "26c5c731bac6b9598c07912b"
+  },
+  "counterexample": {
+    "sample_id": "sd6e73c7d03",
+    "sha256": "6579a0b4e8d767d66b01d3fb8d94bc6eff3ef63ddce90eac15b73011de1c1a04",
+    "kind": "counterexample",
+    "status": "NOT_PROVIDED",
+    "evidence_id": "9f38f9f2a8de580fa83135b4"
+  },
+  "timestamp_utc": "2026-12-25T17:25:55.430915+00:00",
+  "decisions": {
+    "traditional": {
+      "sample_id": "sd6e73c7d03",
+      "sha256": "6579a0b4e8d767d66b01d3fb8d94bc6eff3ef63ddce90eac15b73011de1c1a04",
+      "strategy": "traditional",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests and syntax check passed.",
+      "evidence_ids": [
+        "25cbeab22d887031047a3f43",
+        "e9dde2b7d1556ecef741085e"
+      ]
+    },
+    "any_veto": {
+      "sample_id": "sd6e73c7d03",
+      "sha256": "6579a0b4e8d767d66b01d3fb8d94bc6eff3ef63ddce90eac15b73011de1c1a04",
+      "strategy": "any_veto",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests passed and no functional defect was reported.",
+      "evidence_ids": [
+        "25cbeab22d887031047a3f43",
+        "e9dde2b7d1556ecef741085e",
+        "26c5c731bac6b9598c07912b"
+      ]
+    },
+    "alice": {
+      "sample_id": "sd6e73c7d03",
+      "sha256": "6579a0b4e8d767d66b01d3fb8d94bc6eff3ef63ddce90eac15b73011de1c1a04",
+      "strategy": "alice",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests passed and no functional defect was reported.",
+      "evidence_ids": [
+        "25cbeab22d887031047a3f43",
+        "e9dde2b7d1556ecef741085e",
+        "26c5c731bac6b9598c07912b",
+        "9f38f9f2a8de580fa83135b4"
+      ]
+    },
+    "alice_no_repro": {
+      "sample_id": "sd6e73c7d03",
+      "sha256": "6579a0b4e8d767d66b01d3fb8d94bc6eff3ef63ddce90eac15b73011de1c1a04",
+      "strategy": "alice_no_repro",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests passed and no functional defect was reported.",
+      "evidence_ids": [
+        "25cbeab22d887031047a3f43",
+        "e9dde2b7d1556ecef741085e",
+        "26c5c731bac6b9598c07912b"
+      ]
+    }
+  }
+}

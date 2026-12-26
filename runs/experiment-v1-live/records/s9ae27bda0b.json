@@ -1,0 +1,152 @@
+{
+  "sample": {
+    "sample_id": "s9ae27bda0b",
+    "problem_id": "10035",
+    "sha256": "2fd55cfed49f88528b1d782df8898bda6ee6e90e937f628cbe10487abc8046d5",
+    "file": "samples/s9ae27bda0b.py"
+  },
+  "unit": {
+    "sample_id": "s9ae27bda0b",
+    "sha256": "2fd55cfed49f88528b1d782df8898bda6ee6e90e937f628cbe10487abc8046d5",
+    "kind": "unit",
+    "status": "PASS",
+    "cases": [
+      {
+        "status": "PASS",
+        "input": "123 456\n5 5\n555 555\n0 0\n",
+        "expected": "No carry operation.\n1 carry operation.\n3 carry operations.\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "No carry operation.\n1 carry operation.\n3 carry operations.\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.125
+        }
+      },
+      {
+        "status": "PASS",
+        "input": "123 594\n10 20\n0 0\n",
+        "expected": "1 carry operation.\nNo carry operation.\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "1 carry operation.\nNo carry operation.\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.11
+        }
+      }
+    ],
+    "test_count": 2,
+    "evidence_id": "04737bd6cf072c769dc92412"
+  },
+  "static": {
+    "sample_id": "s9ae27bda0b",
+    "sha256": "2fd55cfed49f88528b1d782df8898bda6ee6e90e937f628cbe10487abc8046d5",
+    "kind": "static",
+    "status": "PASS",
+    "engine": "stdlib-ast-v1",
+    "warnings": [],
+    "evidence_id": "b6f0a21f7ba12b99ff4b3eaa"
+  },
+  "ai": {
+    "sample_id": "s9ae27bda0b",
+    "sha256": "2fd55cfed49f88528b1d782df8898bda6ee6e90e937f628cbe10487abc8046d5",
+    "kind": "ai",
+    "status": "FAIL",
+    "provider": "THU",
+    "requested_model": "ornith-35b",
+    "signature": "5c2800db2d22d569b70ee126559ec7210f852817c9f74914ebcd38dce36f9868",
+    "temperature": 0,
+    "max_tokens": 1600,
+    "transport": "pwsh",
+    "attempts": 1,
+    "response_id": "chatcmpl-8e7abc806bffc609",
+    "resolved_model": "ornith-35b",
+    "usage": {
+      "completion_tokens": 1808,
+      "prompt_tokens": 1450,
+      "total_tokens": 3258
+    },
+    "finish_reason": "stop",
+    "raw_content": "{\"verdict\":\"FAIL\",\"reason\":\"The code ignores the incoming carry when testing each digit, so propagated carries are not counted; e.g., 95 + 5 has a carry from the units digit into the tens digit but the code only counts the first carry.\",\"counterexample_input\":\"95 5\\n0 0\\n\",\"style_notes\":[]}",
+    "elapsed_s": 25.796,
+    "reason": "The code ignores the incoming carry when testing each digit, so propagated carries are not counted; e.g., 95 + 5 has a carry from the units digit into the tens digit but the code only counts the first carry.",
+    "counterexample_input": "95 5\n0 0\n",
+    "style_notes": [],
+    "evidence_id": "f026dc55935221a11b366b51"
+  },
+  "counterexample": {
+    "sample_id": "s9ae27bda0b",
+    "sha256": "2fd55cfed49f88528b1d782df8898bda6ee6e90e937f628cbe10487abc8046d5",
+    "kind": "counterexample",
+    "status": "REPRODUCED",
+    "case": {
+      "status": "FAIL",
+      "input": "95 5\n0 0\n",
+      "expected": "2 carry operations.\n",
+      "execution": {
+        "status": "OK",
+        "stdout": "1 carry operation.\n",
+        "stderr": "",
+        "exit_code": 0,
+        "elapsed_s": 0.141
+      }
+    },
+    "evidence_id": "e5bc614dd6be80efab58038e"
+  },
+  "timestamp_utc": "2026-12-25T17:22:55.043692+00:00",
+  "decisions": {
+    "traditional": {
+      "sample_id": "s9ae27bda0b",
+      "sha256": "2fd55cfed49f88528b1d782df8898bda6ee6e90e937f628cbe10487abc8046d5",
+      "strategy": "traditional",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests and syntax check passed.",
+      "evidence_ids": [
+        "04737bd6cf072c769dc92412",
+        "b6f0a21f7ba12b99ff4b3eaa"
+      ]
+    },
+    "any_veto": {
+      "sample_id": "s9ae27bda0b",
+      "sha256": "2fd55cfed49f88528b1d782df8898bda6ee6e90e937f628cbe10487abc8046d5",
+      "strategy": "any_veto",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "AI asserted a functional defect.",
+      "evidence_ids": [
+        "04737bd6cf072c769dc92412",
+        "b6f0a21f7ba12b99ff4b3eaa",
+        "f026dc55935221a11b366b51"
+      ]
+    },
+    "alice": {
+      "sample_id": "s9ae27bda0b",
+      "sha256": "2fd55cfed49f88528b1d782df8898bda6ee6e90e937f628cbe10487abc8046d5",
+      "strategy": "alice",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "AI's lawful counterexample was independently reproduced.",
+      "evidence_ids": [
+        "04737bd6cf072c769dc92412",
+        "b6f0a21f7ba12b99ff4b3eaa",
+        "f026dc55935221a11b366b51",
+        "e5bc614dd6be80efab58038e"
+      ]
+    },
+    "alice_no_repro": {
+      "sample_id": "s9ae27bda0b",
+      "sha256": "2fd55cfed49f88528b1d782df8898bda6ee6e90e937f628cbe10487abc8046d5",
+      "strategy": "alice_no_repro",
+      "policy_version": "1.0",
+      "decision": "REVIEW",
+      "reason": "AI asserted a defect but no lawful failing example was reproduced.",
+      "evidence_ids": [
+        "04737bd6cf072c769dc92412",
+        "b6f0a21f7ba12b99ff4b3eaa",
+        "f026dc55935221a11b366b51"
+      ]
+    }
+  }
+}

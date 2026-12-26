@@ -1,0 +1,154 @@
+{
+  "sample": {
+    "sample_id": "sd9e362b945",
+    "problem_id": "100",
+    "sha256": "bc5c05a9abe48bc83bb39ea352834ac66cc21a09c667c91ed2b070590da03ef5",
+    "file": "samples/sd9e362b945.py"
+  },
+  "unit": {
+    "sample_id": "sd9e362b945",
+    "sha256": "bc5c05a9abe48bc83bb39ea352834ac66cc21a09c667c91ed2b070590da03ef5",
+    "kind": "unit",
+    "status": "PASS",
+    "cases": [
+      {
+        "status": "PASS",
+        "input": "1 10\n100 200\n201 210\n",
+        "expected": "1 10 20\n100 200 125\n201 210 89\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "1 10 20\n100 200 125\n201 210 89\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.125
+        }
+      },
+      {
+        "status": "PASS",
+        "input": "10 1\n900 1000\n",
+        "expected": "10 1 20\n900 1000 174\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "10 1 20\n900 1000 174\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.125
+        }
+      }
+    ],
+    "test_count": 2,
+    "evidence_id": "9c9f4d85bdcf01047863ec62"
+  },
+  "static": {
+    "sample_id": "sd9e362b945",
+    "sha256": "bc5c05a9abe48bc83bb39ea352834ac66cc21a09c667c91ed2b070590da03ef5",
+    "kind": "static",
+    "status": "PASS",
+    "engine": "stdlib-ast-v1",
+    "warnings": [],
+    "evidence_id": "a6a59bc628d32011b118c922"
+  },
+  "ai": {
+    "sample_id": "sd9e362b945",
+    "sha256": "bc5c05a9abe48bc83bb39ea352834ac66cc21a09c667c91ed2b070590da03ef5",
+    "kind": "ai",
+    "status": "FAIL",
+    "provider": "THU",
+    "requested_model": "ornith-35b",
+    "signature": "fa84999dd1078e9e5c31e7d4abb281ec8e43b488f2cc7d93554bf9c1360c0b31",
+    "temperature": 0,
+    "max_tokens": 1600,
+    "transport": "pwsh",
+    "attempts": 1,
+    "response_id": "chatcmpl-83ced7bc5aec108b",
+    "resolved_model": "ornith-35b",
+    "usage": {
+      "completion_tokens": 1558,
+      "prompt_tokens": 1479,
+      "total_tokens": 3037
+    },
+    "finish_reason": "stop",
+    "raw_content": "{\"verdict\":\"FAIL\",\"reason\":\"The loop `for n in range(lo, hi)` iterates over [lo, hi-1], omitting hi. The spec requires the maximum over min(i,j) through max(i,j) inclusive. For input pair (1,2), the correct max cycle length is max(cycle(1), cycle(2)) = max(1,2) = 2, but the code only evaluates cycle(1) and outputs 1.\",\"counterexample_input\":\"1 2\",\"style_notes\":[\"The off-by-one can be fixed by using range(lo, hi + 1) or by initializing best=0 and looping range(lo, hi+1).\"]}",
+    "elapsed_s": 24.656,
+    "reason": "The loop `for n in range(lo, hi)` iterates over [lo, hi-1], omitting hi. The spec requires the maximum over min(i,j) through max(i,j) inclusive. For input pair (1,2), the correct max cycle length is max(cycle(1), cycle(2)) = max(1,2) = 2, but the code only evaluates cycle(1) and outputs 1.",
+    "counterexample_input": "1 2",
+    "style_notes": [
+      "The off-by-one can be fixed by using range(lo, hi + 1) or by initializing best=0 and looping range(lo, hi+1)."
+    ],
+    "evidence_id": "65d02c08db559c1df0ffa39e"
+  },
+  "counterexample": {
+    "sample_id": "sd9e362b945",
+    "sha256": "bc5c05a9abe48bc83bb39ea352834ac66cc21a09c667c91ed2b070590da03ef5",
+    "kind": "counterexample",
+    "status": "REPRODUCED",
+    "case": {
+      "status": "FAIL",
+      "input": "1 2\n",
+      "expected": "1 2 2\n",
+      "execution": {
+        "status": "OK",
+        "stdout": "1 2 1\n",
+        "stderr": "",
+        "exit_code": 0,
+        "elapsed_s": 0.125
+      }
+    },
+    "evidence_id": "5ee6148efb5e28a9180badcb"
+  },
+  "timestamp_utc": "2026-12-25T17:34:44.631630+00:00",
+  "decisions": {
+    "traditional": {
+      "sample_id": "sd9e362b945",
+      "sha256": "bc5c05a9abe48bc83bb39ea352834ac66cc21a09c667c91ed2b070590da03ef5",
+      "strategy": "traditional",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests and syntax check passed.",
+      "evidence_ids": [
+        "9c9f4d85bdcf01047863ec62",
+        "a6a59bc628d32011b118c922"
+      ]
+    },
+    "any_veto": {
+      "sample_id": "sd9e362b945",
+      "sha256": "bc5c05a9abe48bc83bb39ea352834ac66cc21a09c667c91ed2b070590da03ef5",
+      "strategy": "any_veto",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "AI asserted a functional defect.",
+      "evidence_ids": [
+        "9c9f4d85bdcf01047863ec62",
+        "a6a59bc628d32011b118c922",
+        "65d02c08db559c1df0ffa39e"
+      ]
+    },
+    "alice": {
+      "sample_id": "sd9e362b945",
+      "sha256": "bc5c05a9abe48bc83bb39ea352834ac66cc21a09c667c91ed2b070590da03ef5",
+      "strategy": "alice",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "AI's lawful counterexample was independently reproduced.",
+      "evidence_ids": [
+        "9c9f4d85bdcf01047863ec62",
+        "a6a59bc628d32011b118c922",
+        "65d02c08db559c1df0ffa39e",
+        "5ee6148efb5e28a9180badcb"
+      ]
+    },
+    "alice_no_repro": {
+      "sample_id": "sd9e362b945",
+      "sha256": "bc5c05a9abe48bc83bb39ea352834ac66cc21a09c667c91ed2b070590da03ef5",
+      "strategy": "alice_no_repro",
+      "policy_version": "1.0",
+      "decision": "REVIEW",
+      "reason": "AI asserted a defect but no lawful failing example was reproduced.",
+      "evidence_ids": [
+        "9c9f4d85bdcf01047863ec62",
+        "a6a59bc628d32011b118c922",
+        "65d02c08db559c1df0ffa39e"
+      ]
+    }
+  }
+}

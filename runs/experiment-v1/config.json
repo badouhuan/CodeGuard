@@ -1,0 +1,11 @@
+{
+  "model": "ornith-35b",
+  "offline": false,
+  "policy_version": "1.0",
+  "manifest_hash": "5c07532416d3dafa55c4dab187f07ab004d072ac5dfa4e50d99b9b818bfb7526",
+  "basic_hash": "0fa1e03c931602b6ee51c2463dbe94835dcac4b82f5cb04781cab9a0e213e780",
+  "problem_hash": "85cc1d5a2693d60f0328844aa5ca65098956ebf8c6d0d5efcd0cc97f0084946f",
+  "prompt_hash": "cd3627216ed337bda1c88eff577a5cfb4afe46ef4b253b924faaf993927c1a67",
+  "implementation_hash": "f214d2f159a94883bbd88a3d396fcf619abacf0f0fe37ac237713af48cb6ab15",
+  "python": "3.12.3"
+}

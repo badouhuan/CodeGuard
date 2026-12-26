@@ -1,0 +1,27 @@
+{
+  "10055": {
+    "name": "Hashmat the Brave Warrior",
+    "source": "https://onlinejudge.org/external/100/10055.pdf",
+    "spec": "Read pairs of nonnegative integers, one pair per line, until EOF. Values are at most 2^32. Print the absolute difference for each pair, one integer per line. Either number may be larger."
+  },
+  "10035": {
+    "name": "Primary Arithmetic",
+    "source": "https://onlinejudge.org/external/100/10035.pdf",
+    "spec": "Read pairs of unsigned integers with fewer than ten digits. Stop at the pair 0 0 without output for it. Count base-ten carries when adding right to left, including propagated carries. Print 'No carry operation.' for zero, '1 carry operation.' for one, or '<n> carry operations.' for more."
+  },
+  "10041": {
+    "name": "Vito's Family",
+    "source": "https://onlinejudge.org/external/100/10041.pdf",
+    "spec": "First input integer is the positive number of cases. Each case gives r (1 <= r < 500) then r integer street numbers (1 <= s < 30000), possibly repeated and in arbitrary order. For each case print the minimum sum of absolute distances from a chosen house location to all r addresses."
+  },
+  "100": {
+    "name": "The 3n + 1 Problem",
+    "source": "https://onlinejudge.org/external/1/100.pdf",
+    "spec": "Read positive integer pairs i j until EOF, both less than 10000. For n, count all terms including n and final 1 of the sequence: odd n becomes 3*n+1, even n becomes n/2, stop when n=1. For every pair output original i, original j, and maximum cycle length over all integers from min(i,j) through max(i,j) inclusive. Print these on one line separated by spaces."
+  },
+  "10929": {
+    "name": "You Can Say 11",
+    "source": "https://onlinejudge.org/external/109/10929.pdf",
+    "spec": "Read one positive decimal integer per line, at most 1000 digits; the line '0' terminates the input. For each number before the terminator, output the original decimal text followed by ' is a multiple of 11.' if divisible by 11, otherwise ' is not a multiple of 11.'"
+  }
+}

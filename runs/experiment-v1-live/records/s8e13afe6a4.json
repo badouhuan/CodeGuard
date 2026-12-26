@@ -1,0 +1,142 @@
+{
+  "sample": {
+    "sample_id": "s8e13afe6a4",
+    "problem_id": "100",
+    "sha256": "c0f7d535c1f4e4e34b5179de3b03161d9364795baf995e7aecd01e97d0b33c20",
+    "file": "samples/s8e13afe6a4.py"
+  },
+  "unit": {
+    "sample_id": "s8e13afe6a4",
+    "sha256": "c0f7d535c1f4e4e34b5179de3b03161d9364795baf995e7aecd01e97d0b33c20",
+    "kind": "unit",
+    "status": "PASS",
+    "cases": [
+      {
+        "status": "PASS",
+        "input": "1 10\n100 200\n201 210\n",
+        "expected": "1 10 20\n100 200 125\n201 210 89\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "1 10 20\n100 200 125\n201 210 89\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.078
+        }
+      },
+      {
+        "status": "PASS",
+        "input": "10 1\n900 1000\n",
+        "expected": "10 1 20\n900 1000 174\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "10 1 20\n900 1000 174\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.094
+        }
+      }
+    ],
+    "test_count": 2,
+    "evidence_id": "034f69dcf5df01d8bbb0fd8a"
+  },
+  "static": {
+    "sample_id": "s8e13afe6a4",
+    "sha256": "c0f7d535c1f4e4e34b5179de3b03161d9364795baf995e7aecd01e97d0b33c20",
+    "kind": "static",
+    "status": "PASS",
+    "engine": "stdlib-ast-v1",
+    "warnings": [],
+    "evidence_id": "c47fc086e9a35ec75b5ed91b"
+  },
+  "ai": {
+    "sample_id": "s8e13afe6a4",
+    "sha256": "c0f7d535c1f4e4e34b5179de3b03161d9364795baf995e7aecd01e97d0b33c20",
+    "kind": "ai",
+    "status": "PASS",
+    "provider": "THU",
+    "requested_model": "ornith-35b",
+    "signature": "6cb745e11d8214f554e809279e853ae426413a026539ad00f27b72cc29082a5d",
+    "temperature": 0,
+    "max_tokens": 1600,
+    "transport": "pwsh",
+    "attempts": 1,
+    "response_id": "chatcmpl-a739c2037107312c",
+    "resolved_model": "ornith-35b",
+    "usage": {
+      "completion_tokens": 7595,
+      "prompt_tokens": 1482,
+      "total_tokens": 9077
+    },
+    "finish_reason": "stop",
+    "raw_content": "{\"verdict\":\"PASS\",\"reason\":\"cycle() counts the starting value and final 1 correctly, the query range is inclusive from min to max, and output preserves the original i and j order with spaces. For positive inputs below 10000, the loop terminates and caching does not affect correctness.\",\"counterexample_input\":null,\"style_notes\":[\"Input parsing assumes exactly two integers per line; a token-based parser would be more robust if pairs can be split across lines or multiple pairs appear on one line.\"]}",
+    "elapsed_s": 100.015,
+    "reason": "cycle() counts the starting value and final 1 correctly, the query range is inclusive from min to max, and output preserves the original i and j order with spaces. For positive inputs below 10000, the loop terminates and caching does not affect correctness.",
+    "counterexample_input": null,
+    "style_notes": [
+      "Input parsing assumes exactly two integers per line; a token-based parser would be more robust if pairs can be split across lines or multiple pairs appear on one line."
+    ],
+    "evidence_id": "223eae4f15cae6d8d4cca1b1"
+  },
+  "counterexample": {
+    "sample_id": "s8e13afe6a4",
+    "sha256": "c0f7d535c1f4e4e34b5179de3b03161d9364795baf995e7aecd01e97d0b33c20",
+    "kind": "counterexample",
+    "status": "NOT_PROVIDED",
+    "evidence_id": "4203861fd2a421be1673a38a"
+  },
+  "timestamp_utc": "2026-12-25T17:33:59.902353+00:00",
+  "decisions": {
+    "traditional": {
+      "sample_id": "s8e13afe6a4",
+      "sha256": "c0f7d535c1f4e4e34b5179de3b03161d9364795baf995e7aecd01e97d0b33c20",
+      "strategy": "traditional",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests and syntax check passed.",
+      "evidence_ids": [
+        "034f69dcf5df01d8bbb0fd8a",
+        "c47fc086e9a35ec75b5ed91b"
+      ]
+    },
+    "any_veto": {
+      "sample_id": "s8e13afe6a4",
+      "sha256": "c0f7d535c1f4e4e34b5179de3b03161d9364795baf995e7aecd01e97d0b33c20",
+      "strategy": "any_veto",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests passed and no functional defect was reported.",
+      "evidence_ids": [
+        "034f69dcf5df01d8bbb0fd8a",
+        "c47fc086e9a35ec75b5ed91b",
+        "223eae4f15cae6d8d4cca1b1"
+      ]
+    },
+    "alice": {
+      "sample_id": "s8e13afe6a4",
+      "sha256": "c0f7d535c1f4e4e34b5179de3b03161d9364795baf995e7aecd01e97d0b33c20",
+      "strategy": "alice",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests passed and no functional defect was reported.",
+      "evidence_ids": [
+        "034f69dcf5df01d8bbb0fd8a",
+        "c47fc086e9a35ec75b5ed91b",
+        "223eae4f15cae6d8d4cca1b1",
+        "4203861fd2a421be1673a38a"
+      ]
+    },
+    "alice_no_repro": {
+      "sample_id": "s8e13afe6a4",
+      "sha256": "c0f7d535c1f4e4e34b5179de3b03161d9364795baf995e7aecd01e97d0b33c20",
+      "strategy": "alice_no_repro",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests passed and no functional defect was reported.",
+      "evidence_ids": [
+        "034f69dcf5df01d8bbb0fd8a",
+        "c47fc086e9a35ec75b5ed91b",
+        "223eae4f15cae6d8d4cca1b1"
+      ]
+    }
+  }
+}

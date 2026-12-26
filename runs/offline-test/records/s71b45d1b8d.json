@@ -1,0 +1,128 @@
+{
+  "sample": {
+    "sample_id": "s71b45d1b8d",
+    "problem_id": "10041",
+    "sha256": "4f10e55c8fcf5c59cf8ba0586428eacd10f36d3c4740709a48571c127e20837f",
+    "file": "samples/s71b45d1b8d.py"
+  },
+  "unit": {
+    "sample_id": "s71b45d1b8d",
+    "sha256": "4f10e55c8fcf5c59cf8ba0586428eacd10f36d3c4740709a48571c127e20837f",
+    "kind": "unit",
+    "status": "FAIL",
+    "cases": [
+      {
+        "status": "FAIL",
+        "input": "3\n3 1 2 10\n2 2 4\n1 42\n",
+        "expected": "9\n2\n0\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "10\n2\n0\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.094
+        }
+      },
+      {
+        "status": "PASS",
+        "input": "2\n4 5 5 7 8\n3 3 3 3\n",
+        "expected": "5\n0\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "5\n0\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.078
+        }
+      }
+    ],
+    "test_count": 2,
+    "evidence_id": "1de3f3114edf7f286b3a17b4"
+  },
+  "static": {
+    "sample_id": "s71b45d1b8d",
+    "sha256": "4f10e55c8fcf5c59cf8ba0586428eacd10f36d3c4740709a48571c127e20837f",
+    "kind": "static",
+    "status": "PASS",
+    "engine": "stdlib-ast-v1",
+    "warnings": [],
+    "evidence_id": "ef61350256109cad1756dc44"
+  },
+  "ai": {
+    "sample_id": "s71b45d1b8d",
+    "sha256": "4f10e55c8fcf5c59cf8ba0586428eacd10f36d3c4740709a48571c127e20837f",
+    "kind": "ai",
+    "status": "NOT_RUN",
+    "provider": "THU",
+    "requested_model": "ornith-35b",
+    "signature": "bfc414b11c7d9a62ce2c384926bcc4269e256992125457888ece8bdf5a87312b",
+    "temperature": 0,
+    "max_tokens": 1600,
+    "transport": "pwsh",
+    "attempts": 0,
+    "reason": "Offline mode",
+    "evidence_id": "c3444585ed53cdba998822ff"
+  },
+  "counterexample": {
+    "sample_id": "s71b45d1b8d",
+    "sha256": "4f10e55c8fcf5c59cf8ba0586428eacd10f36d3c4740709a48571c127e20837f",
+    "kind": "counterexample",
+    "status": "NOT_PROVIDED",
+    "evidence_id": "506361c9bc8531d2ef8c8950"
+  },
+  "timestamp_utc": "2026-12-25T17:22:46.512621+00:00",
+  "decisions": {
+    "traditional": {
+      "sample_id": "s71b45d1b8d",
+      "sha256": "4f10e55c8fcf5c59cf8ba0586428eacd10f36d3c4740709a48571c127e20837f",
+      "strategy": "traditional",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "A basic test or syntax check failed.",
+      "evidence_ids": [
+        "1de3f3114edf7f286b3a17b4",
+        "ef61350256109cad1756dc44"
+      ]
+    },
+    "any_veto": {
+      "sample_id": "s71b45d1b8d",
+      "sha256": "4f10e55c8fcf5c59cf8ba0586428eacd10f36d3c4740709a48571c127e20837f",
+      "strategy": "any_veto",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "A basic test or syntax check failed.",
+      "evidence_ids": [
+        "1de3f3114edf7f286b3a17b4",
+        "ef61350256109cad1756dc44",
+        "c3444585ed53cdba998822ff"
+      ]
+    },
+    "alice": {
+      "sample_id": "s71b45d1b8d",
+      "sha256": "4f10e55c8fcf5c59cf8ba0586428eacd10f36d3c4740709a48571c127e20837f",
+      "strategy": "alice",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "A basic test or syntax check failed.",
+      "evidence_ids": [
+        "1de3f3114edf7f286b3a17b4",
+        "ef61350256109cad1756dc44",
+        "c3444585ed53cdba998822ff",
+        "506361c9bc8531d2ef8c8950"
+      ]
+    },
+    "alice_no_repro": {
+      "sample_id": "s71b45d1b8d",
+      "sha256": "4f10e55c8fcf5c59cf8ba0586428eacd10f36d3c4740709a48571c127e20837f",
+      "strategy": "alice_no_repro",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "A basic test or syntax check failed.",
+      "evidence_ids": [
+        "1de3f3114edf7f286b3a17b4",
+        "ef61350256109cad1756dc44",
+        "c3444585ed53cdba998822ff"
+      ]
+    }
+  }
+}

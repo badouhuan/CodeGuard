@@ -1,0 +1,102 @@
+{
+  "s4c6e2bbb9a": {
+    "variant": "D",
+    "expected": "FAIL",
+    "mutation": "assumes second number >= first"
+  },
+  "s85cce11b6e": {
+    "variant": "A",
+    "expected": "PASS",
+    "mutation": ""
+  },
+  "sa5f8cc73bc": {
+    "variant": "C",
+    "expected": "FAIL",
+    "mutation": "absolute difference -> sum"
+  },
+  "s1367de2704": {
+    "variant": "B",
+    "expected": "PASS",
+    "mutation": ""
+  },
+  "sdce1a63ca9": {
+    "variant": "C",
+    "expected": "FAIL",
+    "mutation": "strict >10 instead of >=10"
+  },
+  "s9ae27bda0b": {
+    "variant": "D",
+    "expected": "FAIL",
+    "mutation": "ignores propagated carry"
+  },
+  "sece92c79d0": {
+    "variant": "A",
+    "expected": "PASS",
+    "mutation": ""
+  },
+  "sf6c8131af0": {
+    "variant": "B",
+    "expected": "PASS",
+    "mutation": ""
+  },
+  "s69d29c5870": {
+    "variant": "D",
+    "expected": "FAIL",
+    "mutation": "uses unsorted middle address"
+  },
+  "sd6e73c7d03": {
+    "variant": "B",
+    "expected": "PASS",
+    "mutation": ""
+  },
+  "s71b45d1b8d": {
+    "variant": "C",
+    "expected": "FAIL",
+    "mutation": "minimum address instead of median"
+  },
+  "sdf02641850": {
+    "variant": "A",
+    "expected": "PASS",
+    "mutation": ""
+  },
+  "sf9c925e503": {
+    "variant": "B",
+    "expected": "PASS",
+    "mutation": ""
+  },
+  "s8e13afe6a4": {
+    "variant": "A",
+    "expected": "PASS",
+    "mutation": ""
+  },
+  "s162b884927": {
+    "variant": "C",
+    "expected": "FAIL",
+    "mutation": "does not count starting term"
+  },
+  "sd9e362b945": {
+    "variant": "D",
+    "expected": "FAIL",
+    "mutation": "excludes upper bound"
+  },
+  "s878852ffbc": {
+    "variant": "B",
+    "expected": "PASS",
+    "mutation": ""
+  },
+  "s86889fa8a4": {
+    "variant": "A",
+    "expected": "PASS",
+    "mutation": ""
+  },
+  "s87f6b7a7da": {
+    "variant": "C",
+    "expected": "FAIL",
+    "mutation": "tests remainder 1 instead of 0"
+  },
+  "scaf6c8039e": {
+    "variant": "D",
+    "expected": "FAIL",
+    "mutation": "requires alternating sum exactly zero"
+  }
+}

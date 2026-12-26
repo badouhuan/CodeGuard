@@ -1,0 +1,140 @@
+{
+  "sample": {
+    "sample_id": "sece92c79d0",
+    "problem_id": "10035",
+    "sha256": "22882e39f109058bf196bf26da6ad31dea70a0c4ca342a307b8b84d529498926",
+    "file": "samples/sece92c79d0.py"
+  },
+  "unit": {
+    "sample_id": "sece92c79d0",
+    "sha256": "22882e39f109058bf196bf26da6ad31dea70a0c4ca342a307b8b84d529498926",
+    "kind": "unit",
+    "status": "PASS",
+    "cases": [
+      {
+        "status": "PASS",
+        "input": "123 456\n5 5\n555 555\n0 0\n",
+        "expected": "No carry operation.\n1 carry operation.\n3 carry operations.\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "No carry operation.\n1 carry operation.\n3 carry operations.\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.109
+        }
+      },
+      {
+        "status": "PASS",
+        "input": "123 594\n10 20\n0 0\n",
+        "expected": "1 carry operation.\nNo carry operation.\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "1 carry operation.\nNo carry operation.\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.078
+        }
+      }
+    ],
+    "test_count": 2,
+    "evidence_id": "4abf345c7c52843b9a132fe6"
+  },
+  "static": {
+    "sample_id": "sece92c79d0",
+    "sha256": "22882e39f109058bf196bf26da6ad31dea70a0c4ca342a307b8b84d529498926",
+    "kind": "static",
+    "status": "PASS",
+    "engine": "stdlib-ast-v1",
+    "warnings": [],
+    "evidence_id": "3aabaa5c24b89606d2b5c059"
+  },
+  "ai": {
+    "sample_id": "sece92c79d0",
+    "sha256": "22882e39f109058bf196bf26da6ad31dea70a0c4ca342a307b8b84d529498926",
+    "kind": "ai",
+    "status": "PASS",
+    "provider": "THU",
+    "requested_model": "ornith-35b",
+    "signature": "d9587bcbdad4869a68eb6506d84ace2ca08f659f1ece48fe8c76772a90680f10",
+    "temperature": 0,
+    "max_tokens": 1600,
+    "transport": "pwsh",
+    "attempts": 1,
+    "response_id": "chatcmpl-89335000c0478fd3",
+    "resolved_model": "ornith-35b",
+    "usage": {
+      "completion_tokens": 4911,
+      "prompt_tokens": 1452,
+      "total_tokens": 6363
+    },
+    "finish_reason": "stop",
+    "raw_content": "{\"verdict\":\"PASS\",\"reason\":\"The code processes each pair, stops at 0 0, counts a carry at each decimal position including propagated carries, and prints the exact required singular and plural messages. It correctly handles unequal digit lengths and zero operands.\",\"counterexample_input\":null,\"style_notes\":[]}",
+    "elapsed_s": 64.985,
+    "reason": "The code processes each pair, stops at 0 0, counts a carry at each decimal position including propagated carries, and prints the exact required singular and plural messages. It correctly handles unequal digit lengths and zero operands.",
+    "counterexample_input": null,
+    "style_notes": [],
+    "evidence_id": "86f71f8bbd0e92de9b90cc47"
+  },
+  "counterexample": {
+    "sample_id": "sece92c79d0",
+    "sha256": "22882e39f109058bf196bf26da6ad31dea70a0c4ca342a307b8b84d529498926",
+    "kind": "counterexample",
+    "status": "NOT_PROVIDED",
+    "evidence_id": "84de6e6da351786f296895f6"
+  },
+  "timestamp_utc": "2026-12-25T17:24:00.229518+00:00",
+  "decisions": {
+    "traditional": {
+      "sample_id": "sece92c79d0",
+      "sha256": "22882e39f109058bf196bf26da6ad31dea70a0c4ca342a307b8b84d529498926",
+      "strategy": "traditional",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests and syntax check passed.",
+      "evidence_ids": [
+        "4abf345c7c52843b9a132fe6",
+        "3aabaa5c24b89606d2b5c059"
+      ]
+    },
+    "any_veto": {
+      "sample_id": "sece92c79d0",
+      "sha256": "22882e39f109058bf196bf26da6ad31dea70a0c4ca342a307b8b84d529498926",
+      "strategy": "any_veto",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests passed and no functional defect was reported.",
+      "evidence_ids": [
+        "4abf345c7c52843b9a132fe6",
+        "3aabaa5c24b89606d2b5c059",
+        "86f71f8bbd0e92de9b90cc47"
+      ]
+    },
+    "alice": {
+      "sample_id": "sece92c79d0",
+      "sha256": "22882e39f109058bf196bf26da6ad31dea70a0c4ca342a307b8b84d529498926",
+      "strategy": "alice",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests passed and no functional defect was reported.",
+      "evidence_ids": [
+        "4abf345c7c52843b9a132fe6",
+        "3aabaa5c24b89606d2b5c059",
+        "86f71f8bbd0e92de9b90cc47",
+        "84de6e6da351786f296895f6"
+      ]
+    },
+    "alice_no_repro": {
+      "sample_id": "sece92c79d0",
+      "sha256": "22882e39f109058bf196bf26da6ad31dea70a0c4ca342a307b8b84d529498926",
+      "strategy": "alice_no_repro",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests passed and no functional defect was reported.",
+      "evidence_ids": [
+        "4abf345c7c52843b9a132fe6",
+        "3aabaa5c24b89606d2b5c059",
+        "86f71f8bbd0e92de9b90cc47"
+      ]
+    }
+  }
+}

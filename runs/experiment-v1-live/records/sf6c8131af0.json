@@ -1,0 +1,142 @@
+{
+  "sample": {
+    "sample_id": "sf6c8131af0",
+    "problem_id": "10035",
+    "sha256": "3f492eabf8d3ad075475ea77c15582c565f40938b9239004e2d83e3cfaef0a23",
+    "file": "samples/sf6c8131af0.py"
+  },
+  "unit": {
+    "sample_id": "sf6c8131af0",
+    "sha256": "3f492eabf8d3ad075475ea77c15582c565f40938b9239004e2d83e3cfaef0a23",
+    "kind": "unit",
+    "status": "PASS",
+    "cases": [
+      {
+        "status": "PASS",
+        "input": "123 456\n5 5\n555 555\n0 0\n",
+        "expected": "No carry operation.\n1 carry operation.\n3 carry operations.\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "No carry operation.\n1 carry operation.\n3 carry operations.\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.11
+        }
+      },
+      {
+        "status": "PASS",
+        "input": "123 594\n10 20\n0 0\n",
+        "expected": "1 carry operation.\nNo carry operation.\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "1 carry operation.\nNo carry operation.\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.078
+        }
+      }
+    ],
+    "test_count": 2,
+    "evidence_id": "44a5ae7f444d2a37339c55d1"
+  },
+  "static": {
+    "sample_id": "sf6c8131af0",
+    "sha256": "3f492eabf8d3ad075475ea77c15582c565f40938b9239004e2d83e3cfaef0a23",
+    "kind": "static",
+    "status": "PASS",
+    "engine": "stdlib-ast-v1",
+    "warnings": [],
+    "evidence_id": "844a82184982526fe8876fb4"
+  },
+  "ai": {
+    "sample_id": "sf6c8131af0",
+    "sha256": "3f492eabf8d3ad075475ea77c15582c565f40938b9239004e2d83e3cfaef0a23",
+    "kind": "ai",
+    "status": "PASS",
+    "provider": "THU",
+    "requested_model": "ornith-35b",
+    "signature": "74f6abc7d5339300c8956aea6736fae9b056d111d2a7c99a1e8ff6b5d17a3d02",
+    "temperature": 0,
+    "max_tokens": 1600,
+    "transport": "pwsh",
+    "attempts": 1,
+    "response_id": "chatcmpl-8f9a65e2ab55c8f2",
+    "resolved_model": "ornith-35b",
+    "usage": {
+      "completion_tokens": 6358,
+      "prompt_tokens": 1447,
+      "total_tokens": 7805
+    },
+    "finish_reason": "stop",
+    "raw_content": "{\"verdict\":\"PASS\",\"reason\":\"For each line containing a pair, it breaks on 0 0, simulates decimal addition from least significant digit with carry, counts every generated carry including propagated ones, and prints the exact required messages. Leading zeros and 9-digit limits are handled correctly.\",\"counterexample_input\":null,\"style_notes\":[\"The parser expects exactly two tokens per line, which is appropriate for the usual line-based pair input format.\"]}",
+    "elapsed_s": 83.36,
+    "reason": "For each line containing a pair, it breaks on 0 0, simulates decimal addition from least significant digit with carry, counts every generated carry including propagated ones, and prints the exact required messages. Leading zeros and 9-digit limits are handled correctly.",
+    "counterexample_input": null,
+    "style_notes": [
+      "The parser expects exactly two tokens per line, which is appropriate for the usual line-based pair input format."
+    ],
+    "evidence_id": "ecfe59bdfb9dd1fec0d1add8"
+  },
+  "counterexample": {
+    "sample_id": "sf6c8131af0",
+    "sha256": "3f492eabf8d3ad075475ea77c15582c565f40938b9239004e2d83e3cfaef0a23",
+    "kind": "counterexample",
+    "status": "NOT_PROVIDED",
+    "evidence_id": "1987b9512cf4d356041579a3"
+  },
+  "timestamp_utc": "2026-12-25T17:25:23.800225+00:00",
+  "decisions": {
+    "traditional": {
+      "sample_id": "sf6c8131af0",
+      "sha256": "3f492eabf8d3ad075475ea77c15582c565f40938b9239004e2d83e3cfaef0a23",
+      "strategy": "traditional",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests and syntax check passed.",
+      "evidence_ids": [
+        "44a5ae7f444d2a37339c55d1",
+        "844a82184982526fe8876fb4"
+      ]
+    },
+    "any_veto": {
+      "sample_id": "sf6c8131af0",
+      "sha256": "3f492eabf8d3ad075475ea77c15582c565f40938b9239004e2d83e3cfaef0a23",
+      "strategy": "any_veto",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests passed and no functional defect was reported.",
+      "evidence_ids": [
+        "44a5ae7f444d2a37339c55d1",
+        "844a82184982526fe8876fb4",
+        "ecfe59bdfb9dd1fec0d1add8"
+      ]
+    },
+    "alice": {
+      "sample_id": "sf6c8131af0",
+      "sha256": "3f492eabf8d3ad075475ea77c15582c565f40938b9239004e2d83e3cfaef0a23",
+      "strategy": "alice",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests passed and no functional defect was reported.",
+      "evidence_ids": [
+        "44a5ae7f444d2a37339c55d1",
+        "844a82184982526fe8876fb4",
+        "ecfe59bdfb9dd1fec0d1add8",
+        "1987b9512cf4d356041579a3"
+      ]
+    },
+    "alice_no_repro": {
+      "sample_id": "sf6c8131af0",
+      "sha256": "3f492eabf8d3ad075475ea77c15582c565f40938b9239004e2d83e3cfaef0a23",
+      "strategy": "alice_no_repro",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests passed and no functional defect was reported.",
+      "evidence_ids": [
+        "44a5ae7f444d2a37339c55d1",
+        "844a82184982526fe8876fb4",
+        "ecfe59bdfb9dd1fec0d1add8"
+      ]
+    }
+  }
+}

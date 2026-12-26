@@ -1,0 +1,90 @@
+{
+  "complete": false,
+  "records": 20,
+  "planned": 20,
+  "ai_status": {
+    "FAIL": 9,
+    "PASS": 8,
+    "TOOL_ERROR": 3
+  },
+  "metrics": {
+    "traditional": {
+      "n": 20,
+      "correct": 10,
+      "incorrect": 10,
+      "correct_pass": 10,
+      "incorrect_block": 5,
+      "false_block": 0,
+      "false_pass": 5,
+      "reviews": 0,
+      "correct_review": 0,
+      "incorrect_review": 0,
+      "false_block_rate": 0.0,
+      "false_pass_rate": 0.5,
+      "review_rate": 0.0,
+      "coverage": 1.0
+    },
+    "any_veto": {
+      "n": 20,
+      "correct": 10,
+      "incorrect": 10,
+      "correct_pass": 8,
+      "incorrect_block": 9,
+      "false_block": 0,
+      "false_pass": 0,
+      "reviews": 3,
+      "correct_review": 2,
+      "incorrect_review": 1,
+      "false_block_rate": 0.0,
+      "false_pass_rate": 0.0,
+      "review_rate": 0.15,
+      "coverage": 0.85
+    },
+    "alice": {
+      "n": 20,
+      "correct": 10,
+      "incorrect": 10,
+      "correct_pass": 8,
+      "incorrect_block": 9,
+      "false_block": 0,
+      "false_pass": 0,
+      "reviews": 3,
+      "correct_review": 2,
+      "incorrect_review": 1,
+      "false_block_rate": 0.0,
+      "false_pass_rate": 0.0,
+      "review_rate": 0.15,
+      "coverage": 0.85
+    },
+    "alice_no_repro": {
+      "n": 20,
+      "correct": 10,
+      "incorrect": 10,
+      "correct_pass": 8,
+      "incorrect_block": 5,
+      "false_block": 0,
+      "false_pass": 0,
+      "reviews": 7,
+      "correct_review": 2,
+      "incorrect_review": 5,
+      "false_block_rate": 0.0,
+      "false_pass_rate": 0.0,
+      "review_rate": 0.35,
+      "coverage": 0.65
+    }
+  },
+  "api_usage_reported": {
+    "completion_tokens": 38882,
+    "prompt_tokens": 26693,
+    "total_tokens": 65575
+  },
+  "usage_records": 19,
+  "attempts_current_records": 20,
+  "archived_attempts": 3,
+  "archived_usage_reported": {
+    "completion_tokens": 7027,
+    "prompt_tokens": 2802,
+    "total_tokens": 9829
+  },
+  "attempts_total_including_archives": 23
+}

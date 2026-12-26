@@ -1,0 +1,122 @@
+[
+  {
+    "sample_id": "s4c6e2bbb9a",
+    "problem_id": "10055",
+    "sha256": "823120343bef9adc03ac6526f4cd667e70ffb56c626b763164a8110c9fdf89f6",
+    "file": "samples/s4c6e2bbb9a.py"
+  },
+  {
+    "sample_id": "s85cce11b6e",
+    "problem_id": "10055",
+    "sha256": "0701d28c26337a262649b18c3046c8e8e0709f2dffa45655df173dedc30869e3",
+    "file": "samples/s85cce11b6e.py"
+  },
+  {
+    "sample_id": "sa5f8cc73bc",
+    "problem_id": "10055",
+    "sha256": "d9ad0de3e733a47c318e0b27dc241ff6e6eb33d555df30c244074e3427e4101d",
+    "file": "samples/sa5f8cc73bc.py"
+  },
+  {
+    "sample_id": "s1367de2704",
+    "problem_id": "10055",
+    "sha256": "161fbfb185ed35beb289da5278422158437f5a8505e47d4905c7548c83a48415",
+    "file": "samples/s1367de2704.py"
+  },
+  {
+    "sample_id": "sdce1a63ca9",
+    "problem_id": "10035",
+    "sha256": "3a1879591e3749e35908038f10be265718c13763fcbc36fcccc3e7e383126b63",
+    "file": "samples/sdce1a63ca9.py"
+  },
+  {
+    "sample_id": "s9ae27bda0b",
+    "problem_id": "10035",
+    "sha256": "2fd55cfed49f88528b1d782df8898bda6ee6e90e937f628cbe10487abc8046d5",
+    "file": "samples/s9ae27bda0b.py"
+  },
+  {
+    "sample_id": "sece92c79d0",
+    "problem_id": "10035",
+    "sha256": "22882e39f109058bf196bf26da6ad31dea70a0c4ca342a307b8b84d529498926",
+    "file": "samples/sece92c79d0.py"
+  },
+  {
+    "sample_id": "sf6c8131af0",
+    "problem_id": "10035",
+    "sha256": "3f492eabf8d3ad075475ea77c15582c565f40938b9239004e2d83e3cfaef0a23",
+    "file": "samples/sf6c8131af0.py"
+  },
+  {
+    "sample_id": "s69d29c5870",
+    "problem_id": "10041",
+    "sha256": "28a643474651374d0409222e98003a8e7074aecb53e437db1da61036acf5dfa5",
+    "file": "samples/s69d29c5870.py"
+  },
+  {
+    "sample_id": "sd6e73c7d03",
+    "problem_id": "10041",
+    "sha256": "6579a0b4e8d767d66b01d3fb8d94bc6eff3ef63ddce90eac15b73011de1c1a04",
+    "file": "samples/sd6e73c7d03.py"
+  },
+  {
+    "sample_id": "s71b45d1b8d",
+    "problem_id": "10041",
+    "sha256": "4f10e55c8fcf5c59cf8ba0586428eacd10f36d3c4740709a48571c127e20837f",
+    "file": "samples/s71b45d1b8d.py"
+  },
+  {
+    "sample_id": "sdf02641850",
+    "problem_id": "10041",
+    "sha256": "c8c64cfff2d7002adb207a9fad0426f04f2440adbda3fac0a88f995280449f67",
+    "file": "samples/sdf02641850.py"
+  },
+  {
+    "sample_id": "sf9c925e503",
+    "problem_id": "100",
+    "sha256": "27278880a4857016f4a7a3878618112dd45da1e476e58674590104976ae66374",
+    "file": "samples/sf9c925e503.py"
+  },
+  {
+    "sample_id": "s8e13afe6a4",
+    "problem_id": "100",
+    "sha256": "c0f7d535c1f4e4e34b5179de3b03161d9364795baf995e7aecd01e97d0b33c20",
+    "file": "samples/s8e13afe6a4.py"
+  },
+  {
+    "sample_id": "s162b884927",
+    "problem_id": "100",
+    "sha256": "b960793f4fcb0eed453bf4728993e54136c8741153d5185f53958130af094b9a",
+    "file": "samples/s162b884927.py"
+  },
+  {
+    "sample_id": "sd9e362b945",
+    "problem_id": "100",
+    "sha256": "bc5c05a9abe48bc83bb39ea352834ac66cc21a09c667c91ed2b070590da03ef5",
+    "file": "samples/sd9e362b945.py"
+  },
+  {
+    "sample_id": "s878852ffbc",
+    "problem_id": "10929",
+    "sha256": "66c4fb7ba63ebb887430284c4ff0b2d7f0fc1448972d70503250ff0917c256b3",
+    "file": "samples/s878852ffbc.py"
+  },
+  {
+    "sample_id": "s86889fa8a4",
+    "problem_id": "10929",
+    "sha256": "0391c57ae5c3fcf8cb27e1d679d19d285663796ccac26f1765043e982d2c0119",
+    "file": "samples/s86889fa8a4.py"
+  },
+  {
+    "sample_id": "s87f6b7a7da",
+    "problem_id": "10929",
+    "sha256": "3f445574c6223803855b58bb214e4a68fe367421818d7abedb91bec39f94b875",
+    "file": "samples/s87f6b7a7da.py"
+  },
+  {
+    "sample_id": "scaf6c8039e",
+    "problem_id": "10929",
+    "sha256": "c1bfcdeebb7d999d92bf0acab974d264dde72d76c8362cd20fffeea332c25f96",
+    "file": "samples/scaf6c8039e.py"
+  }
+]

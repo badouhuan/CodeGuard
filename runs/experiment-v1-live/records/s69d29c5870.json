@@ -1,0 +1,154 @@
+{
+  "sample": {
+    "sample_id": "s69d29c5870",
+    "problem_id": "10041",
+    "sha256": "28a643474651374d0409222e98003a8e7074aecb53e437db1da61036acf5dfa5",
+    "file": "samples/s69d29c5870.py"
+  },
+  "unit": {
+    "sample_id": "s69d29c5870",
+    "sha256": "28a643474651374d0409222e98003a8e7074aecb53e437db1da61036acf5dfa5",
+    "kind": "unit",
+    "status": "PASS",
+    "cases": [
+      {
+        "status": "PASS",
+        "input": "3\n3 1 2 10\n2 2 4\n1 42\n",
+        "expected": "9\n2\n0\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "9\n2\n0\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.125
+        }
+      },
+      {
+        "status": "PASS",
+        "input": "2\n4 5 5 7 8\n3 3 3 3\n",
+        "expected": "5\n0\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "5\n0\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.109
+        }
+      }
+    ],
+    "test_count": 2,
+    "evidence_id": "4b0acd771694c6f2fb6843ac"
+  },
+  "static": {
+    "sample_id": "s69d29c5870",
+    "sha256": "28a643474651374d0409222e98003a8e7074aecb53e437db1da61036acf5dfa5",
+    "kind": "static",
+    "status": "PASS",
+    "engine": "stdlib-ast-v1",
+    "warnings": [],
+    "evidence_id": "d7bc23a7e23fd7825b486314"
+  },
+  "ai": {
+    "sample_id": "s69d29c5870",
+    "sha256": "28a643474651374d0409222e98003a8e7074aecb53e437db1da61036acf5dfa5",
+    "kind": "ai",
+    "status": "FAIL",
+    "provider": "THU",
+    "requested_model": "ornith-35b",
+    "signature": "0536063f7eefce24fdfa27a52d6201f94cc628d0e58466911855c0920a26881f",
+    "temperature": 0,
+    "max_tokens": 1600,
+    "transport": "pwsh",
+    "attempts": 1,
+    "response_id": "chatcmpl-832cce71c5a3e3cb",
+    "resolved_model": "ornith-35b",
+    "usage": {
+      "completion_tokens": 746,
+      "prompt_tokens": 1401,
+      "total_tokens": 2147
+    },
+    "finish_reason": "stop",
+    "raw_content": "{\"verdict\":\"FAIL\",\"reason\":\"The code sorts addresses into 'ordered' but then selects the center from the original unsorted 'addresses' list, so it does not necessarily use a median. For input with 3 addresses in non-sorted order, it can produce a sum larger than the minimum.\",\"counterexample_input\":\"1\\n3\\n10 1 2\\n\",\"style_notes\":[\"Use ordered[len(ordered) // 2] as the median instead of addresses[len(ordered) // 2].\"]}",
+    "elapsed_s": 12.781,
+    "reason": "The code sorts addresses into 'ordered' but then selects the center from the original unsorted 'addresses' list, so it does not necessarily use a median. For input with 3 addresses in non-sorted order, it can produce a sum larger than the minimum.",
+    "counterexample_input": "1\n3\n10 1 2\n",
+    "style_notes": [
+      "Use ordered[len(ordered) // 2] as the median instead of addresses[len(ordered) // 2]."
+    ],
+    "evidence_id": "58723d54e8b11fce6fb4c495"
+  },
+  "counterexample": {
+    "sample_id": "s69d29c5870",
+    "sha256": "28a643474651374d0409222e98003a8e7074aecb53e437db1da61036acf5dfa5",
+    "kind": "counterexample",
+    "status": "REPRODUCED",
+    "case": {
+      "status": "FAIL",
+      "input": "1\n3\n10 1 2\n",
+      "expected": "9\n",
+      "execution": {
+        "status": "OK",
+        "stdout": "10\n",
+        "stderr": "",
+        "exit_code": 0,
+        "elapsed_s": 0.094
+      }
+    },
+    "evidence_id": "d219232516a5c22bd943e195"
+  },
+  "timestamp_utc": "2026-12-25T17:25:36.911335+00:00",
+  "decisions": {
+    "traditional": {
+      "sample_id": "s69d29c5870",
+      "sha256": "28a643474651374d0409222e98003a8e7074aecb53e437db1da61036acf5dfa5",
+      "strategy": "traditional",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests and syntax check passed.",
+      "evidence_ids": [
+        "4b0acd771694c6f2fb6843ac",
+        "d7bc23a7e23fd7825b486314"
+      ]
+    },
+    "any_veto": {
+      "sample_id": "s69d29c5870",
+      "sha256": "28a643474651374d0409222e98003a8e7074aecb53e437db1da61036acf5dfa5",
+      "strategy": "any_veto",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "AI asserted a functional defect.",
+      "evidence_ids": [
+        "4b0acd771694c6f2fb6843ac",
+        "d7bc23a7e23fd7825b486314",
+        "58723d54e8b11fce6fb4c495"
+      ]
+    },
+    "alice": {
+      "sample_id": "s69d29c5870",
+      "sha256": "28a643474651374d0409222e98003a8e7074aecb53e437db1da61036acf5dfa5",
+      "strategy": "alice",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "AI's lawful counterexample was independently reproduced.",
+      "evidence_ids": [
+        "4b0acd771694c6f2fb6843ac",
+        "d7bc23a7e23fd7825b486314",
+        "58723d54e8b11fce6fb4c495",
+        "d219232516a5c22bd943e195"
+      ]
+    },
+    "alice_no_repro": {
+      "sample_id": "s69d29c5870",
+      "sha256": "28a643474651374d0409222e98003a8e7074aecb53e437db1da61036acf5dfa5",
+      "strategy": "alice_no_repro",
+      "policy_version": "1.0",
+      "decision": "REVIEW",
+      "reason": "AI asserted a defect but no lawful failing example was reproduced.",
+      "evidence_ids": [
+        "4b0acd771694c6f2fb6843ac",
+        "d7bc23a7e23fd7825b486314",
+        "58723d54e8b11fce6fb4c495"
+      ]
+    }
+  }
+}

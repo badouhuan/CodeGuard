@@ -1,0 +1,152 @@
+{
+  "sample": {
+    "sample_id": "s4c6e2bbb9a",
+    "problem_id": "10055",
+    "sha256": "823120343bef9adc03ac6526f4cd667e70ffb56c626b763164a8110c9fdf89f6",
+    "file": "samples/s4c6e2bbb9a.py"
+  },
+  "unit": {
+    "sample_id": "s4c6e2bbb9a",
+    "sha256": "823120343bef9adc03ac6526f4cd667e70ffb56c626b763164a8110c9fdf89f6",
+    "kind": "unit",
+    "status": "PASS",
+    "cases": [
+      {
+        "status": "PASS",
+        "input": "10 20\n5 100\n50 50\n",
+        "expected": "10\n95\n0\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "10\n95\n0\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.094
+        }
+      },
+      {
+        "status": "PASS",
+        "input": "10 12\n3 9\n",
+        "expected": "2\n6\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "2\n6\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.094
+        }
+      }
+    ],
+    "test_count": 2,
+    "evidence_id": "3ed9192079eaf03727b84f21"
+  },
+  "static": {
+    "sample_id": "s4c6e2bbb9a",
+    "sha256": "823120343bef9adc03ac6526f4cd667e70ffb56c626b763164a8110c9fdf89f6",
+    "kind": "static",
+    "status": "PASS",
+    "engine": "stdlib-ast-v1",
+    "warnings": [],
+    "evidence_id": "197101d67e142c2df11f10ca"
+  },
+  "ai": {
+    "sample_id": "s4c6e2bbb9a",
+    "sha256": "823120343bef9adc03ac6526f4cd667e70ffb56c626b763164a8110c9fdf89f6",
+    "kind": "ai",
+    "status": "FAIL",
+    "provider": "THU",
+    "requested_model": "ornith-35b",
+    "signature": "ee7a4729ab3a1cc91ac847642760f135b3cf8734ed393c8343734c4e52bbe47f",
+    "temperature": 0,
+    "max_tokens": 1600,
+    "transport": "pwsh",
+    "attempts": 1,
+    "response_id": "chatcmpl-bd91b3422349285d",
+    "resolved_model": "ornith-35b",
+    "usage": {
+      "completion_tokens": 317,
+      "prompt_tokens": 1321,
+      "total_tokens": 1638
+    },
+    "finish_reason": "stop",
+    "raw_content": "{\"verdict\":\"FAIL\",\"reason\":\"The code prints b - a instead of the absolute difference, so it outputs a negative value when the first number is larger than the second.\",\"counterexample_input\":\"5 3\\n\",\"style_notes\":[]}",
+    "elapsed_s": 2.875,
+    "reason": "The code prints b - a instead of the absolute difference, so it outputs a negative value when the first number is larger than the second.",
+    "counterexample_input": "5 3\n",
+    "style_notes": [],
+    "evidence_id": "3c5b412b45d2c8639bb74b9b"
+  },
+  "counterexample": {
+    "sample_id": "s4c6e2bbb9a",
+    "sha256": "823120343bef9adc03ac6526f4cd667e70ffb56c626b763164a8110c9fdf89f6",
+    "kind": "counterexample",
+    "status": "REPRODUCED",
+    "case": {
+      "status": "FAIL",
+      "input": "5 3\n",
+      "expected": "2\n",
+      "execution": {
+        "status": "OK",
+        "stdout": "-2\n",
+        "stderr": "",
+        "exit_code": 0,
+        "elapsed_s": 0.109
+      }
+    },
+    "evidence_id": "5742ad7e2d483fb9868264fa"
+  },
+  "timestamp_utc": "2026-12-25T17:21:34.578166+00:00",
+  "decisions": {
+    "traditional": {
+      "sample_id": "s4c6e2bbb9a",
+      "sha256": "823120343bef9adc03ac6526f4cd667e70ffb56c626b763164a8110c9fdf89f6",
+      "strategy": "traditional",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests and syntax check passed.",
+      "evidence_ids": [
+        "3ed9192079eaf03727b84f21",
+        "197101d67e142c2df11f10ca"
+      ]
+    },
+    "any_veto": {
+      "sample_id": "s4c6e2bbb9a",
+      "sha256": "823120343bef9adc03ac6526f4cd667e70ffb56c626b763164a8110c9fdf89f6",
+      "strategy": "any_veto",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "AI asserted a functional defect.",
+      "evidence_ids": [
+        "3ed9192079eaf03727b84f21",
+        "197101d67e142c2df11f10ca",
+        "3c5b412b45d2c8639bb74b9b"
+      ]
+    },
+    "alice": {
+      "sample_id": "s4c6e2bbb9a",
+      "sha256": "823120343bef9adc03ac6526f4cd667e70ffb56c626b763164a8110c9fdf89f6",
+      "strategy": "alice",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "AI's lawful counterexample was independently reproduced.",
+      "evidence_ids": [
+        "3ed9192079eaf03727b84f21",
+        "197101d67e142c2df11f10ca",
+        "3c5b412b45d2c8639bb74b9b",
+        "5742ad7e2d483fb9868264fa"
+      ]
+    },
+    "alice_no_repro": {
+      "sample_id": "s4c6e2bbb9a",
+      "sha256": "823120343bef9adc03ac6526f4cd667e70ffb56c626b763164a8110c9fdf89f6",
+      "strategy": "alice_no_repro",
+      "policy_version": "1.0",
+      "decision": "REVIEW",
+      "reason": "AI asserted a defect but no lawful failing example was reproduced.",
+      "evidence_ids": [
+        "3ed9192079eaf03727b84f21",
+        "197101d67e142c2df11f10ca",
+        "3c5b412b45d2c8639bb74b9b"
+      ]
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "sample": {
+    "sample_id": "s86889fa8a4",
+    "problem_id": "10929",
+    "sha256": "0391c57ae5c3fcf8cb27e1d679d19d285663796ccac26f1765043e982d2c0119",
+    "file": "samples/s86889fa8a4.py"
+  },
+  "unit": {
+    "sample_id": "s86889fa8a4",
+    "sha256": "0391c57ae5c3fcf8cb27e1d679d19d285663796ccac26f1765043e982d2c0119",
+    "kind": "unit",
+    "status": "PASS",
+    "cases": [
+      {
+        "status": "PASS",
+        "input": "121\n123\n1001\n101\n0\n",
+        "expected": "121 is a multiple of 11.\n123 is not a multiple of 11.\n1001 is a multiple of 11.\n101 is not a multiple of 11.\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "121 is a multiple of 11.\n123 is not a multiple of 11.\n1001 is a multiple of 11.\n101 is not a multiple of 11.\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.109
+        }
+      },
+      {
+        "status": "PASS",
+        "input": "11\n132\n10\n0\n",
+        "expected": "11 is a multiple of 11.\n132 is a multiple of 11.\n10 is not a multiple of 11.\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "11 is a multiple of 11.\n132 is a multiple of 11.\n10 is not a multiple of 11.\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.188
+        }
+      }
+    ],
+    "test_count": 2,
+    "evidence_id": "0b53612c87f868bbdb905c07"
+  },
+  "static": {
+    "sample_id": "s86889fa8a4",
+    "sha256": "0391c57ae5c3fcf8cb27e1d679d19d285663796ccac26f1765043e982d2c0119",
+    "kind": "static",
+    "status": "PASS",
+    "engine": "stdlib-ast-v1",
+    "warnings": [],
+    "evidence_id": "3b4de8b5fc79a30641ae6025"
+  },
+  "ai": {
+    "sample_id": "s86889fa8a4",
+    "sha256": "0391c57ae5c3fcf8cb27e1d679d19d285663796ccac26f1765043e982d2c0119",
+    "kind": "ai",
+    "status": "PASS",
+    "provider": "THU",
+    "requested_model": "ornith-35b",
+    "signature": "ae31605b621a62800ecdf1551a3ea1872a19f9e98d68704889d584a1037bdc5d",
+    "temperature": 0,
+    "max_tokens": 1600,
+    "transport": "pwsh",
+    "attempts": 1,
+    "response_id": "chatcmpl-b23f93ba5e1dfc9d",
+    "resolved_model": "ornith-35b",
+    "usage": {
+      "completion_tokens": 1031,
+      "prompt_tokens": 1381,
+      "total_tokens": 2412
+    },
+    "finish_reason": "stop",
+    "raw_content": "{\"verdict\":\"PASS\",\"reason\":\"The code reads lines until '0', preserves the original decimal text, correctly tests divisibility by 11, and prints the required exact wording. A 1000-digit integer is within normal Python int string conversion limits.\",\"counterexample_input\":null,\"style_notes\":[\"Using int() is acceptable for the stated 1000-digit limit, though manual modulo would avoid any dependence on integer string conversion limits.\"]}",
+    "elapsed_s": 15.796,
+    "reason": "The code reads lines until '0', preserves the original decimal text, correctly tests divisibility by 11, and prints the required exact wording. A 1000-digit integer is within normal Python int string conversion limits.",
+    "counterexample_input": null,
+    "style_notes": [
+      "Using int() is acceptable for the stated 1000-digit limit, though manual modulo would avoid any dependence on integer string conversion limits."
+    ],
+    "evidence_id": "64ff639213218e3deaa5dd6f"
+  },
+  "counterexample": {
+    "sample_id": "s86889fa8a4",
+    "sha256": "0391c57ae5c3fcf8cb27e1d679d19d285663796ccac26f1765043e982d2c0119",
+    "kind": "counterexample",
+    "status": "NOT_PROVIDED",
+    "evidence_id": "b9df87d07eba34cf00a40272"
+  },
+  "timestamp_utc": "2026-12-25T17:31:16.906108+00:00",
+  "decisions": {
+    "traditional": {
+      "sample_id": "s86889fa8a4",
+      "sha256": "0391c57ae5c3fcf8cb27e1d679d19d285663796ccac26f1765043e982d2c0119",
+      "strategy": "traditional",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests and syntax check passed.",
+      "evidence_ids": [
+        "0b53612c87f868bbdb905c07",
+        "3b4de8b5fc79a30641ae6025"
+      ]
+    },
+    "any_veto": {
+      "sample_id": "s86889fa8a4",
+      "sha256": "0391c57ae5c3fcf8cb27e1d679d19d285663796ccac26f1765043e982d2c0119",
+      "strategy": "any_veto",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests passed and no functional defect was reported.",
+      "evidence_ids": [
+        "0b53612c87f868bbdb905c07",
+        "3b4de8b5fc79a30641ae6025",
+        "64ff639213218e3deaa5dd6f"
+      ]
+    },
+    "alice": {
+      "sample_id": "s86889fa8a4",
+      "sha256": "0391c57ae5c3fcf8cb27e1d679d19d285663796ccac26f1765043e982d2c0119",
+      "strategy": "alice",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests passed and no functional defect was reported.",
+      "evidence_ids": [
+        "0b53612c87f868bbdb905c07",
+        "3b4de8b5fc79a30641ae6025",
+        "64ff639213218e3deaa5dd6f",
+        "b9df87d07eba34cf00a40272"
+      ]
+    },
+    "alice_no_repro": {
+      "sample_id": "s86889fa8a4",
+      "sha256": "0391c57ae5c3fcf8cb27e1d679d19d285663796ccac26f1765043e982d2c0119",
+      "strategy": "alice_no_repro",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests passed and no functional defect was reported.",
+      "evidence_ids": [
+        "0b53612c87f868bbdb905c07",
+        "3b4de8b5fc79a30641ae6025",
+        "64ff639213218e3deaa5dd6f"
+      ]
+    }
+  }
+}

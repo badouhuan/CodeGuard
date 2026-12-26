@@ -1,0 +1,138 @@
+{
+  "sample": {
+    "sample_id": "s878852ffbc",
+    "problem_id": "10929",
+    "sha256": "66c4fb7ba63ebb887430284c4ff0b2d7f0fc1448972d70503250ff0917c256b3",
+    "file": "samples/s878852ffbc.py"
+  },
+  "unit": {
+    "sample_id": "s878852ffbc",
+    "sha256": "66c4fb7ba63ebb887430284c4ff0b2d7f0fc1448972d70503250ff0917c256b3",
+    "kind": "unit",
+    "status": "PASS",
+    "cases": [
+      {
+        "status": "PASS",
+        "input": "121\n123\n1001\n101\n0\n",
+        "expected": "121 is a multiple of 11.\n123 is not a multiple of 11.\n1001 is a multiple of 11.\n101 is not a multiple of 11.\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "121 is a multiple of 11.\n123 is not a multiple of 11.\n1001 is a multiple of 11.\n101 is not a multiple of 11.\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.093
+        }
+      },
+      {
+        "status": "PASS",
+        "input": "11\n132\n10\n0\n",
+        "expected": "11 is a multiple of 11.\n132 is a multiple of 11.\n10 is not a multiple of 11.\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "11 is a multiple of 11.\n132 is a multiple of 11.\n10 is not a multiple of 11.\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.094
+        }
+      }
+    ],
+    "test_count": 2,
+    "evidence_id": "29f0d5b6c8d1f4aab6cb9f2b"
+  },
+  "static": {
+    "sample_id": "s878852ffbc",
+    "sha256": "66c4fb7ba63ebb887430284c4ff0b2d7f0fc1448972d70503250ff0917c256b3",
+    "kind": "static",
+    "status": "PASS",
+    "engine": "stdlib-ast-v1",
+    "warnings": [],
+    "evidence_id": "511e70b635398f7f39c7d3ad"
+  },
+  "ai": {
+    "sample_id": "s878852ffbc",
+    "sha256": "66c4fb7ba63ebb887430284c4ff0b2d7f0fc1448972d70503250ff0917c256b3",
+    "kind": "ai",
+    "status": "TOOL_ERROR",
+    "provider": "THU",
+    "requested_model": "ornith-35b",
+    "signature": "c015fed54b792ff7cb733469075ead36524d7bdc0600e0a5d90c7663435815bb",
+    "temperature": 0,
+    "max_tokens": 1600,
+    "transport": "pwsh",
+    "attempts": 1,
+    "response_id": "chatcmpl-94ab0694be2acf09",
+    "resolved_model": "ornith-35b",
+    "usage": {
+      "completion_tokens": 3566,
+      "prompt_tokens": 1403,
+      "total_tokens": 4969
+    },
+    "finish_reason": "stop",
+    "raw_content": "我正在準備回應內容...",
+    "elapsed_s": 48.5,
+    "reason": "Invalid JSON or schema: Expecting value: line 1 column 1 (char 0)",
+    "evidence_id": "1059d9176516a6c3a1b784ac"
+  },
+  "counterexample": {
+    "sample_id": "s878852ffbc",
+    "sha256": "66c4fb7ba63ebb887430284c4ff0b2d7f0fc1448972d70503250ff0917c256b3",
+    "kind": "counterexample",
+    "status": "NOT_PROVIDED",
+    "evidence_id": "090cfa4d10cfd8bd89501be4"
+  },
+  "timestamp_utc": "2026-12-25T17:31:00.789565+00:00",
+  "decisions": {
+    "traditional": {
+      "sample_id": "s878852ffbc",
+      "sha256": "66c4fb7ba63ebb887430284c4ff0b2d7f0fc1448972d70503250ff0917c256b3",
+      "strategy": "traditional",
+      "policy_version": "1.0",
+      "decision": "PASS",
+      "reason": "Basic tests and syntax check passed.",
+      "evidence_ids": [
+        "29f0d5b6c8d1f4aab6cb9f2b",
+        "511e70b635398f7f39c7d3ad"
+      ]
+    },
+    "any_veto": {
+      "sample_id": "s878852ffbc",
+      "sha256": "66c4fb7ba63ebb887430284c4ff0b2d7f0fc1448972d70503250ff0917c256b3",
+      "strategy": "any_veto",
+      "policy_version": "1.0",
+      "decision": "REVIEW",
+      "reason": "AI review missing, unavailable, or uncertain.",
+      "evidence_ids": [
+        "29f0d5b6c8d1f4aab6cb9f2b",
+        "511e70b635398f7f39c7d3ad",
+        "1059d9176516a6c3a1b784ac"
+      ]
+    },
+    "alice": {
+      "sample_id": "s878852ffbc",
+      "sha256": "66c4fb7ba63ebb887430284c4ff0b2d7f0fc1448972d70503250ff0917c256b3",
+      "strategy": "alice",
+      "policy_version": "1.0",
+      "decision": "REVIEW",
+      "reason": "AI review missing, unavailable, or uncertain.",
+      "evidence_ids": [
+        "29f0d5b6c8d1f4aab6cb9f2b",
+        "511e70b635398f7f39c7d3ad",
+        "1059d9176516a6c3a1b784ac",
+        "090cfa4d10cfd8bd89501be4"
+      ]
+    },
+    "alice_no_repro": {
+      "sample_id": "s878852ffbc",
+      "sha256": "66c4fb7ba63ebb887430284c4ff0b2d7f0fc1448972d70503250ff0917c256b3",
+      "strategy": "alice_no_repro",
+      "policy_version": "1.0",
+      "decision": "REVIEW",
+      "reason": "AI review missing, unavailable, or uncertain.",
+      "evidence_ids": [
+        "29f0d5b6c8d1f4aab6cb9f2b",
+        "511e70b635398f7f39c7d3ad",
+        "1059d9176516a6c3a1b784ac"
+      ]
+    }
+  }
+}

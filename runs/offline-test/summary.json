@@ -1,0 +1,77 @@
+{
+  "complete": false,
+  "records": 20,
+  "planned": 20,
+  "ai_status": {
+    "NOT_RUN": 20
+  },
+  "metrics": {
+    "traditional": {
+      "n": 20,
+      "correct": 10,
+      "incorrect": 10,
+      "correct_pass": 10,
+      "incorrect_block": 5,
+      "false_block": 0,
+      "false_pass": 5,
+      "reviews": 0,
+      "correct_review": 0,
+      "incorrect_review": 0,
+      "false_block_rate": 0.0,
+      "false_pass_rate": 0.5,
+      "review_rate": 0.0,
+      "coverage": 1.0
+    },
+    "any_veto": {
+      "n": 20,
+      "correct": 10,
+      "incorrect": 10,
+      "correct_pass": 0,
+      "incorrect_block": 5,
+      "false_block": 0,
+      "false_pass": 0,
+      "reviews": 15,
+      "correct_review": 10,
+      "incorrect_review": 5,
+      "false_block_rate": 0.0,
+      "false_pass_rate": 0.0,
+      "review_rate": 0.75,
+      "coverage": 0.25
+    },
+    "alice": {
+      "n": 20,
+      "correct": 10,
+      "incorrect": 10,
+      "correct_pass": 0,
+      "incorrect_block": 5,
+      "false_block": 0,
+      "false_pass": 0,
+      "reviews": 15,
+      "correct_review": 10,
+      "incorrect_review": 5,
+      "false_block_rate": 0.0,
+      "false_pass_rate": 0.0,
+      "review_rate": 0.75,
+      "coverage": 0.25
+    },
+    "alice_no_repro": {
+      "n": 20,
+      "correct": 10,
+      "incorrect": 10,
+      "correct_pass": 0,
+      "incorrect_block": 5,
+      "false_block": 0,
+      "false_pass": 0,
+      "reviews": 15,
+      "correct_review": 10,
+      "incorrect_review": 5,
+      "false_block_rate": 0.0,
+      "false_pass_rate": 0.0,
+      "review_rate": 0.75,
+      "coverage": 0.25
+    }
+  },
+  "api_usage_reported": {},
+  "usage_records": 0,
+  "attempts_current_records": 0
+}

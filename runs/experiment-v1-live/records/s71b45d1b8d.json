@@ -1,0 +1,152 @@
+{
+  "sample": {
+    "sample_id": "s71b45d1b8d",
+    "problem_id": "10041",
+    "sha256": "4f10e55c8fcf5c59cf8ba0586428eacd10f36d3c4740709a48571c127e20837f",
+    "file": "samples/s71b45d1b8d.py"
+  },
+  "unit": {
+    "sample_id": "s71b45d1b8d",
+    "sha256": "4f10e55c8fcf5c59cf8ba0586428eacd10f36d3c4740709a48571c127e20837f",
+    "kind": "unit",
+    "status": "FAIL",
+    "cases": [
+      {
+        "status": "FAIL",
+        "input": "3\n3 1 2 10\n2 2 4\n1 42\n",
+        "expected": "9\n2\n0\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "10\n2\n0\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.11
+        }
+      },
+      {
+        "status": "PASS",
+        "input": "2\n4 5 5 7 8\n3 3 3 3\n",
+        "expected": "5\n0\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "5\n0\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.125
+        }
+      }
+    ],
+    "test_count": 2,
+    "evidence_id": "79bb72051812c65a1365603d"
+  },
+  "static": {
+    "sample_id": "s71b45d1b8d",
+    "sha256": "4f10e55c8fcf5c59cf8ba0586428eacd10f36d3c4740709a48571c127e20837f",
+    "kind": "static",
+    "status": "PASS",
+    "engine": "stdlib-ast-v1",
+    "warnings": [],
+    "evidence_id": "ef61350256109cad1756dc44"
+  },
+  "ai": {
+    "sample_id": "s71b45d1b8d",
+    "sha256": "4f10e55c8fcf5c59cf8ba0586428eacd10f36d3c4740709a48571c127e20837f",
+    "kind": "ai",
+    "status": "FAIL",
+    "provider": "THU",
+    "requested_model": "ornith-35b",
+    "signature": "bfc414b11c7d9a62ce2c384926bcc4269e256992125457888ece8bdf5a87312b",
+    "temperature": 0,
+    "max_tokens": 1600,
+    "transport": "pwsh",
+    "attempts": 1,
+    "response_id": "chatcmpl-892da8cfbeb70575",
+    "resolved_model": "ornith-35b",
+    "usage": {
+      "completion_tokens": 710,
+      "prompt_tokens": 1396,
+      "total_tokens": 2106
+    },
+    "finish_reason": "stop",
+    "raw_content": "{\"verdict\":\"FAIL\",\"reason\":\"The minimum sum of absolute distances is achieved at a median, not necessarily at the smallest address. Choosing ordered[0] can overestimate the minimum.\",\"counterexample_input\":\"1\\n3\\n1 2 100\\n\",\"style_notes\":[]}",
+    "elapsed_s": 13.984,
+    "reason": "The minimum sum of absolute distances is achieved at a median, not necessarily at the smallest address. Choosing ordered[0] can overestimate the minimum.",
+    "counterexample_input": "1\n3\n1 2 100\n",
+    "style_notes": [],
+    "evidence_id": "6755b07c94644b5e3ecb8511"
+  },
+  "counterexample": {
+    "sample_id": "s71b45d1b8d",
+    "sha256": "4f10e55c8fcf5c59cf8ba0586428eacd10f36d3c4740709a48571c127e20837f",
+    "kind": "counterexample",
+    "status": "REPRODUCED",
+    "case": {
+      "status": "FAIL",
+      "input": "1\n3\n1 2 100\n",
+      "expected": "99\n",
+      "execution": {
+        "status": "OK",
+        "stdout": "100\n",
+        "stderr": "",
+        "exit_code": 0,
+        "elapsed_s": 0.125
+      }
+    },
+    "evidence_id": "7cf28083c7bfe4b2030b76eb"
+  },
+  "timestamp_utc": "2026-12-25T17:26:09.786788+00:00",
+  "decisions": {
+    "traditional": {
+      "sample_id": "s71b45d1b8d",
+      "sha256": "4f10e55c8fcf5c59cf8ba0586428eacd10f36d3c4740709a48571c127e20837f",
+      "strategy": "traditional",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "A basic test or syntax check failed.",
+      "evidence_ids": [
+        "79bb72051812c65a1365603d",
+        "ef61350256109cad1756dc44"
+      ]
+    },
+    "any_veto": {
+      "sample_id": "s71b45d1b8d",
+      "sha256": "4f10e55c8fcf5c59cf8ba0586428eacd10f36d3c4740709a48571c127e20837f",
+      "strategy": "any_veto",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "A basic test or syntax check failed.",
+      "evidence_ids": [
+        "79bb72051812c65a1365603d",
+        "ef61350256109cad1756dc44",
+        "6755b07c94644b5e3ecb8511"
+      ]
+    },
+    "alice": {
+      "sample_id": "s71b45d1b8d",
+      "sha256": "4f10e55c8fcf5c59cf8ba0586428eacd10f36d3c4740709a48571c127e20837f",
+      "strategy": "alice",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "A basic test or syntax check failed.",
+      "evidence_ids": [
+        "79bb72051812c65a1365603d",
+        "ef61350256109cad1756dc44",
+        "6755b07c94644b5e3ecb8511",
+        "7cf28083c7bfe4b2030b76eb"
+      ]
+    },
+    "alice_no_repro": {
+      "sample_id": "s71b45d1b8d",
+      "sha256": "4f10e55c8fcf5c59cf8ba0586428eacd10f36d3c4740709a48571c127e20837f",
+      "strategy": "alice_no_repro",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "A basic test or syntax check failed.",
+      "evidence_ids": [
+        "79bb72051812c65a1365603d",
+        "ef61350256109cad1756dc44",
+        "6755b07c94644b5e3ecb8511"
+      ]
+    }
+  }
+}

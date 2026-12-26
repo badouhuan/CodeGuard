@@ -1,0 +1,154 @@
+{
+  "sample": {
+    "sample_id": "sdce1a63ca9",
+    "problem_id": "10035",
+    "sha256": "3a1879591e3749e35908038f10be265718c13763fcbc36fcccc3e7e383126b63",
+    "file": "samples/sdce1a63ca9.py"
+  },
+  "unit": {
+    "sample_id": "sdce1a63ca9",
+    "sha256": "3a1879591e3749e35908038f10be265718c13763fcbc36fcccc3e7e383126b63",
+    "kind": "unit",
+    "status": "FAIL",
+    "cases": [
+      {
+        "status": "FAIL",
+        "input": "123 456\n5 5\n555 555\n0 0\n",
+        "expected": "No carry operation.\n1 carry operation.\n3 carry operations.\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "No carry operation.\nNo carry operation.\nNo carry operation.\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.094
+        }
+      },
+      {
+        "status": "PASS",
+        "input": "123 594\n10 20\n0 0\n",
+        "expected": "1 carry operation.\nNo carry operation.\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "1 carry operation.\nNo carry operation.\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.093
+        }
+      }
+    ],
+    "test_count": 2,
+    "evidence_id": "19702ae4c8019a083e38c9d4"
+  },
+  "static": {
+    "sample_id": "sdce1a63ca9",
+    "sha256": "3a1879591e3749e35908038f10be265718c13763fcbc36fcccc3e7e383126b63",
+    "kind": "static",
+    "status": "PASS",
+    "engine": "stdlib-ast-v1",
+    "warnings": [],
+    "evidence_id": "374a93dda0d00a2ce252b1b1"
+  },
+  "ai": {
+    "sample_id": "sdce1a63ca9",
+    "sha256": "3a1879591e3749e35908038f10be265718c13763fcbc36fcccc3e7e383126b63",
+    "kind": "ai",
+    "status": "FAIL",
+    "provider": "THU",
+    "requested_model": "ornith-35b",
+    "signature": "56ea89510f75f836d9d39624da1306bed28e7239320791ba16bfd43c9059a726",
+    "temperature": 0,
+    "max_tokens": 1600,
+    "transport": "pwsh",
+    "attempts": 1,
+    "response_id": "chatcmpl-89aa5112a409ed90",
+    "resolved_model": "ornith-35b",
+    "usage": {
+      "completion_tokens": 1646,
+      "prompt_tokens": 1452,
+      "total_tokens": 3098
+    },
+    "finish_reason": "stop",
+    "raw_content": "{\"verdict\":\"FAIL\",\"reason\":\"Carry is detected with > 10 instead of >= 10, so a digit sum of exactly 10 is not counted as a carry.\",\"counterexample_input\":\"5 5\\n0 0\\n\",\"style_notes\":[\"Use >= 10 for the carry condition.\"]}",
+    "elapsed_s": 25.938,
+    "reason": "Carry is detected with > 10 instead of >= 10, so a digit sum of exactly 10 is not counted as a carry.",
+    "counterexample_input": "5 5\n0 0\n",
+    "style_notes": [
+      "Use >= 10 for the carry condition."
+    ],
+    "evidence_id": "1e48bdd1a4e668c6bd1111ef"
+  },
+  "counterexample": {
+    "sample_id": "sdce1a63ca9",
+    "sha256": "3a1879591e3749e35908038f10be265718c13763fcbc36fcccc3e7e383126b63",
+    "kind": "counterexample",
+    "status": "REPRODUCED",
+    "case": {
+      "status": "FAIL",
+      "input": "5 5\n0 0\n",
+      "expected": "1 carry operation.\n",
+      "execution": {
+        "status": "OK",
+        "stdout": "No carry operation.\n",
+        "stderr": "",
+        "exit_code": 0,
+        "elapsed_s": 0.109
+      }
+    },
+    "evidence_id": "cabea95c8ff6d433bf7eab4c"
+  },
+  "timestamp_utc": "2026-12-25T17:22:28.865810+00:00",
+  "decisions": {
+    "traditional": {
+      "sample_id": "sdce1a63ca9",
+      "sha256": "3a1879591e3749e35908038f10be265718c13763fcbc36fcccc3e7e383126b63",
+      "strategy": "traditional",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "A basic test or syntax check failed.",
+      "evidence_ids": [
+        "19702ae4c8019a083e38c9d4",
+        "374a93dda0d00a2ce252b1b1"
+      ]
+    },
+    "any_veto": {
+      "sample_id": "sdce1a63ca9",
+      "sha256": "3a1879591e3749e35908038f10be265718c13763fcbc36fcccc3e7e383126b63",
+      "strategy": "any_veto",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "A basic test or syntax check failed.",
+      "evidence_ids": [
+        "19702ae4c8019a083e38c9d4",
+        "374a93dda0d00a2ce252b1b1",
+        "1e48bdd1a4e668c6bd1111ef"
+      ]
+    },
+    "alice": {
+      "sample_id": "sdce1a63ca9",
+      "sha256": "3a1879591e3749e35908038f10be265718c13763fcbc36fcccc3e7e383126b63",
+      "strategy": "alice",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "A basic test or syntax check failed.",
+      "evidence_ids": [
+        "19702ae4c8019a083e38c9d4",
+        "374a93dda0d00a2ce252b1b1",
+        "1e48bdd1a4e668c6bd1111ef",
+        "cabea95c8ff6d433bf7eab4c"
+      ]
+    },
+    "alice_no_repro": {
+      "sample_id": "sdce1a63ca9",
+      "sha256": "3a1879591e3749e35908038f10be265718c13763fcbc36fcccc3e7e383126b63",
+      "strategy": "alice_no_repro",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "A basic test or syntax check failed.",
+      "evidence_ids": [
+        "19702ae4c8019a083e38c9d4",
+        "374a93dda0d00a2ce252b1b1",
+        "1e48bdd1a4e668c6bd1111ef"
+      ]
+    }
+  }
+}

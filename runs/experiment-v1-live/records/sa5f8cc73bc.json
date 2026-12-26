@@ -1,0 +1,152 @@
+{
+  "sample": {
+    "sample_id": "sa5f8cc73bc",
+    "problem_id": "10055",
+    "sha256": "d9ad0de3e733a47c318e0b27dc241ff6e6eb33d555df30c244074e3427e4101d",
+    "file": "samples/sa5f8cc73bc.py"
+  },
+  "unit": {
+    "sample_id": "sa5f8cc73bc",
+    "sha256": "d9ad0de3e733a47c318e0b27dc241ff6e6eb33d555df30c244074e3427e4101d",
+    "kind": "unit",
+    "status": "FAIL",
+    "cases": [
+      {
+        "status": "FAIL",
+        "input": "10 20\n5 100\n50 50\n",
+        "expected": "10\n95\n0\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "30\n105\n100\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.125
+        }
+      },
+      {
+        "status": "FAIL",
+        "input": "10 12\n3 9\n",
+        "expected": "2\n6\n",
+        "execution": {
+          "status": "OK",
+          "stdout": "22\n12\n",
+          "stderr": "",
+          "exit_code": 0,
+          "elapsed_s": 0.079
+        }
+      }
+    ],
+    "test_count": 2,
+    "evidence_id": "91d4d0a7f0935493e42d98dc"
+  },
+  "static": {
+    "sample_id": "sa5f8cc73bc",
+    "sha256": "d9ad0de3e733a47c318e0b27dc241ff6e6eb33d555df30c244074e3427e4101d",
+    "kind": "static",
+    "status": "PASS",
+    "engine": "stdlib-ast-v1",
+    "warnings": [],
+    "evidence_id": "836a5abeb9b54d2efd74d6fb"
+  },
+  "ai": {
+    "sample_id": "sa5f8cc73bc",
+    "sha256": "d9ad0de3e733a47c318e0b27dc241ff6e6eb33d555df30c244074e3427e4101d",
+    "kind": "ai",
+    "status": "FAIL",
+    "provider": "THU",
+    "requested_model": "ornith-35b",
+    "signature": "d7515fc1d2c27d75532c43cfe1ac8d29a1a9df7637fe8217a5fcbc759a43f078",
+    "temperature": 0,
+    "max_tokens": 1600,
+    "transport": "pwsh",
+    "attempts": 1,
+    "response_id": "chatcmpl-9db13d3a1fc8133a",
+    "resolved_model": "ornith-35b",
+    "usage": {
+      "completion_tokens": 289,
+      "prompt_tokens": 1321,
+      "total_tokens": 1610
+    },
+    "finish_reason": "stop",
+    "raw_content": "{\"verdict\":\"FAIL\",\"reason\":\"The program prints the sum of the two integers instead of their absolute difference.\",\"counterexample_input\":\"1 2\\n\",\"style_notes\":[]}",
+    "elapsed_s": 6.875,
+    "reason": "The program prints the sum of the two integers instead of their absolute difference.",
+    "counterexample_input": "1 2\n",
+    "style_notes": [],
+    "evidence_id": "0b18e577b0846c8c1be77a65"
+  },
+  "counterexample": {
+    "sample_id": "sa5f8cc73bc",
+    "sha256": "d9ad0de3e733a47c318e0b27dc241ff6e6eb33d555df30c244074e3427e4101d",
+    "kind": "counterexample",
+    "status": "REPRODUCED",
+    "case": {
+      "status": "FAIL",
+      "input": "1 2\n",
+      "expected": "1\n",
+      "execution": {
+        "status": "OK",
+        "stdout": "3\n",
+        "stderr": "",
+        "exit_code": 0,
+        "elapsed_s": 0.094
+      }
+    },
+    "evidence_id": "d9fe0a9119efaf27b452f94d"
+  },
+  "timestamp_utc": "2026-12-25T17:21:49.966473+00:00",
+  "decisions": {
+    "traditional": {
+      "sample_id": "sa5f8cc73bc",
+      "sha256": "d9ad0de3e733a47c318e0b27dc241ff6e6eb33d555df30c244074e3427e4101d",
+      "strategy": "traditional",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "A basic test or syntax check failed.",
+      "evidence_ids": [
+        "91d4d0a7f0935493e42d98dc",
+        "836a5abeb9b54d2efd74d6fb"
+      ]
+    },
+    "any_veto": {
+      "sample_id": "sa5f8cc73bc",
+      "sha256": "d9ad0de3e733a47c318e0b27dc241ff6e6eb33d555df30c244074e3427e4101d",
+      "strategy": "any_veto",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "A basic test or syntax check failed.",
+      "evidence_ids": [
+        "91d4d0a7f0935493e42d98dc",
+        "836a5abeb9b54d2efd74d6fb",
+        "0b18e577b0846c8c1be77a65"
+      ]
+    },
+    "alice": {
+      "sample_id": "sa5f8cc73bc",
+      "sha256": "d9ad0de3e733a47c318e0b27dc241ff6e6eb33d555df30c244074e3427e4101d",
+      "strategy": "alice",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "A basic test or syntax check failed.",
+      "evidence_ids": [
+        "91d4d0a7f0935493e42d98dc",
+        "836a5abeb9b54d2efd74d6fb",
+        "0b18e577b0846c8c1be77a65",
+        "d9fe0a9119efaf27b452f94d"
+      ]
+    },
+    "alice_no_repro": {
+      "sample_id": "sa5f8cc73bc",
+      "sha256": "d9ad0de3e733a47c318e0b27dc241ff6e6eb33d555df30c244074e3427e4101d",
+      "strategy": "alice_no_repro",
+      "policy_version": "1.0",
+      "decision": "BLOCK",
+      "reason": "A basic test or syntax check failed.",
+      "evidence_ids": [
+        "91d4d0a7f0935493e42d98dc",
+        "836a5abeb9b54d2efd74d6fb",
+        "0b18e577b0846c8c1be77a65"
+      ]
+    }
+  }
+}
