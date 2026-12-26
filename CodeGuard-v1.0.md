@@ -1,4 +1,4 @@
-# ALICE CodeGuard｜系統架構與實驗設計書
+# CodeGuard｜系統架構與實驗設計書
 
 自由開源軟體期末專題 · 黃聖桓 · 2026-12-26 · v1.0  
 狀態為設計定稿、實驗待跑。12/29 報告時間為 8 分鐘。
@@ -16,7 +16,7 @@ flowchart TD
     PR[Pull Request] --> U[Unit Test 執行證據]
     PR --> S[Static Analysis 規則證據]
     PR --> A[AI Reviewer 推理證據]
-    U --> G[ALICE Governance Engine]
+    U --> G[CodeGuard Governance Engine]
     S --> G
     A --> G
     G --> P[PASS 允許放行]
@@ -24,7 +24,7 @@ flowchart TD
     G --> B[BLOCK 阻止合併]
 ```
 
-自主開發的核心是 ALICE Governance Engine。引擎先檢查證據是否完整、是否來自相同程式版本，再處理衝突，最後輸出決策、理由及引用的證據。第一版只記錄模擬合併決策，不自動合併或關閉 PR。
+自主開發的核心是 CodeGuard Governance Engine。引擎先檢查證據是否完整、是否來自相同程式版本，再處理衝突，最後輸出決策、理由及引用的證據。第一版只記錄模擬合併決策，不自動合併或關閉 PR。
 
 ## 2. 樣本設計
 
@@ -84,9 +84,9 @@ flowchart TD
 
 1. **傳統 CI** 依基本測試與語法檢查決定放行或阻擋，風格警告只記錄。
 2. **任一否決** 在傳統 CI 上加入 AI，AI 判有功能錯誤即阻擋。
-3. **ALICE** 依第 4 節分級處理，保留人工複審選項。
+3. **CodeGuard** 依第 4 節分級處理，保留人工複審選項。
 
-三組遇到必要工具故障均另記，無法決策時送 REVIEW。若只有 ALICE 使用額外反例驗證，分開報告啟用前後的結果與成本。AI 單獨判斷、多數決與加權軟投票留作延伸，權重尚未決定。
+三組遇到必要工具故障均另記，無法決策時送 REVIEW。若只有 CodeGuard 使用額外反例驗證，分開報告啟用前後的結果與成本。AI 單獨判斷、多數決與加權軟投票留作延伸，權重尚未決定。
 
 | 實際評測標籤 | PASS | REVIEW | BLOCK |
 |---|---|---|---|

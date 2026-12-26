@@ -1,10 +1,10 @@
-# ALICE CodeGuard
+# CodeGuard
 
 自由開源軟體期末專題 · v1.0 · Python 3.12
 
 ## 研究目的
 
-針對程式碼審查中的衝突，將執行證據、靜態規則與 AI 推理證據交給治理引擎，分別輸出 PASS、REVIEW、BLOCK。原始架構與完整研究設計見 ALICE-CodeGuard-v1.0.md。
+針對程式碼審查中的衝突，將執行證據、靜態規則與 AI 推理證據交給治理引擎，分別輸出 PASS、REVIEW、BLOCK。原始架構與完整研究設計見 CodeGuard-v1.0.md。
 
 ## 如何執行
 
@@ -57,3 +57,7 @@
 - python audit.py：核對所有正式證據雜湊、固定組態與決策重播，不呼叫 API。
 - pwsh -File Resume-Experiment.ps1 -RetryErrors：僅補跑未完成或工具故障紀錄（有效 AI 結果不重新呼叫）。
 - python report_zh.py：依最新 summary.json 生成繁體中文實驗結果。
+
+## 命名與歷史紀錄
+
+小組專題對外名稱為 CodeGuard。歷史實驗的策略鍵 `alice` / `alice_no_repro` 與原始證據保留不變，以確保已凍結的設定、雜湊與決策可重播。這些是舊版內部識別字，不是現行專題名稱。

@@ -47,9 +47,9 @@ def gate(candidate):
 
 
 def report(result):
-    lines = ["# ALICE CodeGuard — PR demonstration", "",
+    lines = ["# CodeGuard — PR demonstration", "",
              "Mode: replay archived AI evidence bound to the exact candidate hash; no new API call.",
-             "", f"**ALICE: {result['verdict']}** — {result['reason']}", "",
+             "", f"**CodeGuard: {result['verdict']}** — {result['reason']}", "",
              f"SHA-256: `{result['candidate_sha256']}`"]
     if "traditional" in result:
         lines += ["", "| Evidence / decision | Result |", "|---|---|",
@@ -58,7 +58,7 @@ def report(result):
                   f"| Archived AI review | {result['ai']['status']} |",
                   f"| Fresh counterexample verification | {result['counterexample']['status']} |",
                   f"| Traditional CI | {result['traditional']['decision']} |",
-                  f"| ALICE governance | {result['verdict']} |"]
+                  f"| CodeGuard governance | {result['verdict']} |"]
         case = result['counterexample'].get('case', {})
         if 'input' in case:
             lines += ["", f"- Input: `{case['input']!r}`",
