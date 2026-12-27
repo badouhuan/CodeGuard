@@ -4,17 +4,34 @@
 
 ## 研究目的
 
-針對程式碼審查中的衝突，將執行證據、靜態規則與 AI 推理證據交給治理引擎，分別輸出 PASS、REVIEW、BLOCK。原始架構與完整研究設計見 CodeGuard-v1.0.md。
+當基本測試通過、AI 卻指出程式有錯，CodeGuard 會驗證 AI 提出的輸入是否合法，並用獨立參考程式計算預期答案，再實際執行候選程式比對結果。一般測試、靜態檢查與反例驗證的證據會用來決定放行（PASS）、人工複審（REVIEW）或阻擋（BLOCK）。完整研究設計見 [CodeGuard-v1.0.md](CodeGuard-v1.0.md)。
+
+## 期末展示與實驗結果
+
+- [PR #1 隱藏錯誤](https://github.com/badouhuan/CodeGuard/pull/1) 通過基本測試，但輸入 `5 3` 時輸出 `-2`，預期是 `2`。[Actions 摘要](https://github.com/badouhuan/CodeGuard/actions/runs/51953926762) 顯示 CodeGuard 判定 BLOCK。
+- [PR #2 非典型正解](https://github.com/badouhuan/CodeGuard/pull/2) 採用排序後相減的寫法。[Actions 摘要](https://github.com/badouhuan/CodeGuard/actions/runs/51953984428) 顯示 CodeGuard 判定 PASS。
+- 五題各有四種程式版本，共 20 份決策紀錄。17 份取得有效 AI 回應（8 份 PASS、9 份 FAIL），3 份因工具故障送人工複審。在同一批證據上，加入反例驗證後，自動決策覆蓋率從 13/20（65%）提高到 17/20（85%）。見[實驗結果](runs/experiment-v1-live/RESULTS.md)。
+
+GitHub Actions 使用先前保存的 AI 回應，並重新執行基本測試與反例。紅燈顯示檢查失敗，目前未啟用強制合併保護。
 
 ## 如何執行
 
-無需額外 Python 套件。在專案根目錄開啟 PowerShell。
+無需額外 Python 套件。在專案根目錄開啟 PowerShell。以下指令可離線重播兩個展示案例、執行測試與核對已保存的證據。
 
-1. 驗證引擎：python -m unittest discover -s tests -v
-2. 驗證資料集：python validate_dataset.py
-3. 10055 前導實驗：python run_experiment.py --problem 10055
-4. 五題完整實驗：python run_experiment.py
-5. 獨立評測和比較：python evaluate.py
+```powershell
+python demo.py
+python demo.py --variant B
+python -m unittest discover -s tests -v
+python audit.py
+```
+
+需要重跑實驗時，使用新的結果目錄。可先跑第 10055 題，或直接跑五題並產生比較結果。
+
+```powershell
+python run_experiment.py --problem 10055 --run-dir runs/pilot-10055
+python run_experiment.py --run-dir runs/replication-v1
+python evaluate.py --run-dir runs/replication-v1
+```
 
 預設使用 THU_API_KEY、THU_API_BASE_URL 環境變數，固定 model=ornith-35b。勿把金鑰寫入程式、紀錄或 Git。已存的樣本結果會跳過，避免重複付費。遇授權、額度、伺服器或連線錯誤自動停止；待恢復後執行 python run_experiment.py --retry-errors，再執行 python evaluate.py。
 
@@ -33,7 +50,7 @@
 - tests/：治理、錯誤分類、oracle、JSON 及反例重現測試。
 - runs/experiment-v1-live/records/：每筆審查原始結果、證據 ID、決策理由、耗時與 API 用量。
 - runs/experiment-v1-live/RESULTS.md、comparison.csv、summary.json：獨立評估後的比較摘要。
-- .github/workflows/：可重現 GitHub Actions 範例，尚未推送或在 GitHub 主機實際執行。
+- .github/workflows/：本機與 GitHub Actions 使用的 CI、PR 展示及手動實驗流程。
 
 ## 實驗限制與實作選擇
 
@@ -44,17 +61,11 @@
 - 先驗證完整資料集、收集審查與決策、再比對保留測資。相同審查結果用於各策略，避免不同 AI 抽樣影響比較。
 - 基本測試和 holdout 使用相同 oracle 與執行器、不同輸入。此設計保持模型盲測，但不是實體隔離的生產級評測服務。
 - 只執行本專題自行編寫且可信的樣本。暫存目錄、超時及縮減子行程環境變數不是安全沙箱；禁止把未受信任任意 PR 直接交給此執行器。
-- GitHub AI 工作流程只允許預設分支手動觸發，AI secret 僅在該步驟提供。一般 PR 使用離線 CI。尚未真正設定 branch protection 或阻擋合併；三種決策都屬實驗中的模擬。
-- 使用者要求留意工作額度。API 端若回傳錯誤即保存每筆紀錄並停止，沒有自動切換金鑰。ChatGPT 的五小時配額不由本程式控制。
-
-- THU 首次 urllib 請求 HTTP 403，改用已測試成功的 PowerShell HTTP 客戶端，維持同一金鑰與模型；失敗紀錄在 runs/experiment-v1，正式紀錄在 runs/experiment-v1-live。可用 python audit.py 不呼叫 API 驗證證據雜湊及重播決策。
+- GitHub AI 工作流程由預設分支手動觸發，一般 PR 的檢查與展示可離線執行。API 診斷紀錄見 [API-DIAGNOSTICS.md](runs/API-DIAGNOSTICS.md)。
 
 
-## 報告時離線展示
+## 補跑與匯出
 
-- python demo.py：重播 10055 D 版的實際反例與三策略決策。
-- python demo.py --variant B：重播非典型正解。
-- python audit.py：核對所有正式證據雜湊、固定組態與決策重播，不呼叫 API。
 - pwsh -File Resume-Experiment.ps1 -RetryErrors：僅補跑未完成或工具故障紀錄（有效 AI 結果不重新呼叫）。
 - python report_zh.py：依最新 summary.json 生成繁體中文實驗結果。
 
