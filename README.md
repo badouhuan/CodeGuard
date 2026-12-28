@@ -10,9 +10,21 @@
 
 - [PR #1 隱藏錯誤](https://github.com/badouhuan/CodeGuard/pull/1) 通過基本測試，但輸入 `5 3` 時輸出 `-2`，預期是 `2`。[Actions 摘要](https://github.com/badouhuan/CodeGuard/actions/runs/51953926762) 顯示 CodeGuard 判定 BLOCK。
 - [PR #2 非典型正解](https://github.com/badouhuan/CodeGuard/pull/2) 採用排序後相減的寫法。[Actions 摘要](https://github.com/badouhuan/CodeGuard/actions/runs/51953984428) 顯示 CodeGuard 判定 PASS。
-- 五題各有四種程式版本，共 20 份決策紀錄。17 份取得有效 AI 回應（8 份 PASS、9 份 FAIL），3 份因工具故障送人工複審。在同一批證據上，加入反例驗證後，自動決策覆蓋率從 13/20（65%）提高到 17/20（85%）。見[實驗結果](runs/experiment-v1-live/RESULTS.md)。
+- 五題各有四種程式版本，共 20 份樣本。原實驗固定同一批 AI 回覆，比較決策規則。CodeGuard 開啟反例驗證後，自動決策覆蓋率從 13/20（65%）提高到 17/20（85%）。見[原實驗結果](runs/experiment-v1-live/RESULTS.md)。
 
 GitHub Actions 使用先前保存的 AI 回應，並重新執行基本測試與反例。紅燈顯示檢查失敗，目前未啟用強制合併保護。
+
+### 補充實驗
+
+同一批 20 份樣本以 `ornith-35b` 分別重跑。直接否決組只接受單一 `PASS`、`FAIL` 或 `REVIEW` 標籤，AI 回 `FAIL` 即依規則阻擋，無須驗證反例。CodeGuard 組使用原提示詞，並在本機執行反例驗證。
+
+| 審查方式 | 正確放行 | 正確阻擋 | 漏放 | 誤擋 | 人工複審 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| CI＋AI 直接否決（單一標籤） | 9 | 10 | 0 | 0 | 1 |
+| CodeGuard（重跑） | 8 | 9 | 0 | 0 | 3 |
+| CodeGuard（原實驗） | 8 | 9 | 0 | 0 | 3 |
+
+直接否決組這輪完成了更多自動決策。CodeGuard 重跑時成功重現 8 筆反例。詳見[補充實驗紀錄](FOLLOW-UP-RESULTS.md)。
 
 ## 如何執行
 
