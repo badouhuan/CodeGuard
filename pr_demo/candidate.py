@@ -1,4 +1,4 @@
 import sys
 for line in sys.stdin:
-    a, b = map(int, line.split())
-    print(abs(a - b))
+    values = sorted(map(int, line.split()))
+    print(values[1] - values[0])
